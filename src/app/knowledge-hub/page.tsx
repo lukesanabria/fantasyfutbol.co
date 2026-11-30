@@ -118,7 +118,7 @@ export default function KnowledgeHubPage() {
               },
               {
                 q: 'How does scoring work?',
-                a: 'You earn points from your Starting 5\'s match results: +1 per goal scored, -1 per goal conceded, plus bonus points for wins and draws (+3 for league wins, +4 for cup wins, +5 for European wins).',
+                a: 'You earn points from your Starting 5\'s match results: +1 per goal scored, -1 per goal conceded, plus bonus points for wins and draws (+3 for a league win; cup and European wins are worth more the deeper the round, from +3 up to +30 for a final).',
               },
               {
                 q: 'How do I draft teams?',
