@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { APP_STORE_URL } from '@/lib/links';
+import LegalLinks from '@/components/site/LegalLinks';
 
 interface ArticleFrontmatter {
   title: string;
@@ -109,6 +110,7 @@ export default function ArticleLayout({ frontmatter, children }: ArticleLayoutPr
               </a>
             </div>
           </div>
+          <LegalLinks />
           <p className="text-center text-sm text-[#828282]">
             Not affiliated with any football league or governing body.
           </p>

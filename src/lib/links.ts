@@ -7,6 +7,9 @@ export const SUBSTACK_SUBSCRIBE_URL = `${SUBSTACK_URL}/subscribe`;
 
 export const CONTACT_EMAIL = 'hello@fantasyfutbol.co';
 
+// Product feedback form (still hosted on Notion).
+export const FEEDBACK_FORM_URL = 'https://lukesanabria.notion.site/2b5f48822b9780be9cf1cbf1217bbbb0';
+
 export const DEMO_VIDEO_ID = 'qCZZ5tfWxl0';
 export const DEMO_VIDEO_EMBED_URL = `https://www.youtube.com/embed/${DEMO_VIDEO_ID}`;
 // oar2.jpg is the vertical (9:16) thumbnail YouTube generates for Shorts.
