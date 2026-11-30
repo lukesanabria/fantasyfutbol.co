@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { articles, categories, getArticlesByCategory } from '@/lib/articles';
 import { APP_STORE_URL, SOCIAL_LINKS } from '@/lib/links';
+import LegalLinks from '@/components/site/LegalLinks';
 
 export const metadata: Metadata = {
   title: 'Support — Fantasy Fútbol',
@@ -240,8 +241,8 @@ export default function KnowledgeHubPage() {
         {/* Legal */}
         <section>
           <div className="flex gap-6 text-[#828282] text-sm">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
           </div>
         </section>
 
@@ -269,6 +270,7 @@ export default function KnowledgeHubPage() {
               </a>
             </div>
           </div>
+          <LegalLinks />
           <p className="text-center text-sm text-[#828282]">
             Not affiliated with any football league or governing body.
           </p>

@@ -3,6 +3,7 @@ import FadeInSection from '@/components/home/FadeInSection';
 import Navbar from '@/components/home/Navbar';
 import PhoneFrame from '@/components/home/PhoneFrame';
 import SocialLinks from '@/components/home/SocialLinks';
+import LegalLinks from '@/components/site/LegalLinks';
 import VideoFacade from '@/components/home/VideoFacade';
 import WaitlistForm from '@/components/home/WaitlistForm';
 import {
@@ -405,6 +406,7 @@ export default async function Home() {
             </div>
             <SocialLinks variant="footer" />
           </div>
+          <LegalLinks />
           <p className="text-center text-sm text-[#828282]">
             Not affiliated with any football league or governing body.
           </p>
