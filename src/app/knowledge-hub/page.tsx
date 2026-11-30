@@ -7,6 +7,11 @@ import LegalLinks from '@/components/site/LegalLinks';
 export const metadata: Metadata = {
   title: 'Support — Fantasy Fútbol',
   description: 'Get help with Fantasy Fútbol. Contact us, browse FAQs, and find guides in the Knowledge Hub.',
+  openGraph: {
+    title: 'Support — Fantasy Fútbol',
+    description: 'Get help with Fantasy Fútbol. Contact us, browse FAQs, and find guides in the Knowledge Hub.',
+    url: '/knowledge-hub',
+  },
 };
 
 const SUBSTACK_PROFILE_URL = SOCIAL_LINKS.find((l) => l.icon === 'substack')?.url;
@@ -131,6 +136,18 @@ export default function KnowledgeHubPage() {
                 q: 'What if I miss the draft?',
                 a: "If you don't pick within your allotted time, the system auto-drafts the highest-ranked available team based on last season's league standings.",
               },
+              {
+                q: 'Can I add, drop or trade clubs?',
+                a: 'Yes. Open Waivers & Trades from the top right of My Team. Claims run every Monday at 9 AM Eastern, and moves count from the following week.',
+              },
+              {
+                q: 'Is there a widget?',
+                a: "Yes. Add the Fantasy Fútbol \"This week\" widget from your phone's home screen. On iPhone, Live Activities show your live match-day points and your draft turn on the Lock Screen.",
+              },
+              {
+                q: 'The app says I need to update.',
+                a: 'Update from the App Store to keep playing. Older versions stop working once a new version is required.',
+              },
             ].map(({ q, a }) => (
               <div key={q} className="bg-[#2A2A2A] rounded-2xl p-6">
                 <div className="font-semibold text-white mb-2">{q}</div>
@@ -145,7 +162,7 @@ export default function KnowledgeHubPage() {
           <h2 className="text-2xl font-bold mb-6 pl-4 border-l-4 border-[#00FF87]">Report a Bug</h2>
           <div className="bg-[#2A2A2A] rounded-2xl p-6">
             <p className="text-[#ABABAB] mb-4">
-              Found something broken? Email us at{' '}
+              Found something broken? Shake your phone in the app to report it, or email us at{' '}
               <a href="mailto:hello@fantasyfutbol.co" className="text-[#00FF87] hover:underline">
                 hello@fantasyfutbol.co
               </a>{' '}
@@ -154,7 +171,7 @@ export default function KnowledgeHubPage() {
             <ul className="space-y-2 text-[#828282]">
               {[
                 'Your device (e.g., iPhone 14, iPad Pro)',
-                'Your iOS version (e.g., iOS 17.2)',
+                'Your iOS or Android version',
                 'What you were trying to do',
                 'What happened instead',
                 'Screenshots if possible',
@@ -230,7 +247,7 @@ export default function KnowledgeHubPage() {
               <li className="flex items-start gap-2">
                 <span className="text-[#00FF87] mt-0.5">•</span>
                 <span>
-                  <strong className="text-white">In-App:</strong> Use the feedback form in Settings
+                  <strong className="text-white">In-App:</strong> Shake your phone on any screen to send feedback or report a bug, with a screenshot attached.
                 </span>
               </li>
             </ul>

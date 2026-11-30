@@ -193,7 +193,10 @@ export default async function Home() {
           </div>
 
           <FadeInSection delay={0.4}>
-            <p className="text-center mt-16 text-[#828282]">
+            <p className="text-center mt-16 text-lg text-white max-w-2xl mx-auto">
+              Live scores for every competition, waivers and trades, and a home-screen widget and Live Activities so you never miss a matchday.
+            </p>
+            <p className="text-center mt-6 text-[#828282]">
               Want the full breakdown?{' '}
               <Link href="/knowledge-hub" className="text-[#00FF87] hover:text-white transition-colors">
                 Explore the Knowledge Hub →

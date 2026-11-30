@@ -57,6 +57,12 @@ export const articles: ArticleMeta[] = [
     description: 'Your Starting 5 locks every Monday at 11:59 PM Pacific. Each week runs Tuesday through the following Monday.',
   },
   {
+    slug: 'waivers-and-trades',
+    title: 'Waivers & Trades',
+    category: 'Gameplay',
+    description: 'Claim, add, drop and trade clubs. Claims run every Monday at 9 AM Eastern; trades close at the end of March.',
+  },
+  {
     slug: 'competition-types',
     title: 'Competition Types',
     category: 'Gameplay',
