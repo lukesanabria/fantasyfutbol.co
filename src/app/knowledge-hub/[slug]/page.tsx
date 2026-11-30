@@ -29,6 +29,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${article.title} — Fantasy Fútbol`,
     description: article.description,
+    openGraph: {
+      title: `${article.title} — Fantasy Fútbol`,
+      description: article.description,
+      url: `/knowledge-hub/${slug}`,
+    },
   };
 }
 

@@ -1,7 +1,7 @@
 ---
 title: "Competition Types"
 category: "Gameplay"
-description: "Domestic leagues, cups, and European tournaments all count. Different competitions award different points — European wins are worth the most."
+description: "Domestic leagues, cups, and European tournaments all count. Cup and European wins are worth more the deeper the round, up to +30 for a final."
 ---
 
 **The Short Answer:** Your teams play in up to three types of competitions — their domestic league, their country's cup, and European tournaments. All matches count. Different competitions award different points.
@@ -27,8 +27,8 @@ A team competing on multiple fronts has more chances to score points — but als
 | Competition Type | Examples | Win Points | Draw Points |
 |------------------|----------|------------|-------------|
 | Domestic League | Premier League, La Liga, Serie A | +3 | +1 |
-| Domestic Cup | FA Cup, Copa del Rey, DFB-Pokal | +4 | +2 |
-| European Tournament | Champions League, Europa League | +5 | +2 |
+| Domestic Cup | FA Cup, Copa del Rey, DFB-Pokal | +3 to +30, by round | +1 or +2 |
+| European Tournament | Champions League, Europa League, Conference League | +3 to +30, by round | +1 or +2 |
 
 *Goal differential (+1 per goal scored, -1 per goal conceded) applies to all competition types equally.*
 
@@ -48,7 +48,7 @@ The bread and butter of European football. Every team plays every other team twi
 | La Liga | Spain 🇪🇸 | 20 | 38 |
 | Bundesliga | Germany 🇩🇪 | 18 | 34 |
 | Serie A | Italy 🇮🇹 | 20 | 38 |
-| Ligue 1 | France 🇫🇷 | 20 | 38 |
+| Ligue 1 | France 🇫🇷 | 18 | 34 |
 
 ### Points
 
@@ -60,7 +60,7 @@ The bread and butter of European football. Every team plays every other team twi
 
 ### Strategic Notes
 
-- **Every team plays in a league.** This is the baseline — all 98 draftable teams have league matches.
+- **Every team plays in a league.** This is the baseline — all 96 draftable teams have league matches.
 - **Fixture difficulty varies wildly.** December might have your team facing three top-6 sides; January might be easy opponents.
 - **The differentiator is what else they're competing in.**
 
@@ -94,11 +94,21 @@ Knockout tournaments within each country. Lose and you're out. Win and you advan
 
 ### Points
 
-| Result | Points |
-|--------|--------|
-| Win | +4 |
-| Draw | +2 |
-| Loss | 0 |
+A cup win is worth more the further the club goes:
+
+| Cup | R64 | R32 | R16 | QF | SF | Final |
+|-----|-----|-----|-----|----|----|-------|
+| FA Cup | +5 | +7 | +10 | +15 | +20 | +30 |
+| DFB-Pokal | +5 | +7 | +10 | +15 | +20 | +30 |
+| Coupe de France | +5 | +7 | +10 | +15 | +20 | +30 |
+| Carabao Cup | +3 | +5 | +7 | +15 | +15 | +30 |
+| Copa del Rey | +3 | +5 | +7 | +15 | +15 | +30 |
+| Coppa Italia | +3 | +5 | +7 | +15 | +15 | +30 |
+
+- **Earlier rounds** are +3 for a win.
+- **Draws** are +2, or +1 in rounds where a win is +3.
+- **Losses** are 0.
+- **Rounds are matched by stage:** the FA Cup's third, fourth and fifth rounds count as R64, R32 and R16, and the Carabao Cup's third and fourth rounds as R32 and R16.
 
 ### Strategic Notes
 
@@ -146,15 +156,23 @@ The pinnacle of club football. Teams from across Europe compete in continental c
 
 ### Points
 
-| Result | Points |
-|--------|--------|
-| Win | +5 |
-| Draw | +2 |
-| Loss | 0 |
+All three European competitions use the same points:
+
+| Round | Win | Draw |
+|-------|-----|------|
+| Qualifying rounds | +3 | +1 |
+| League stage | +5 | +2 |
+| Knockout play-off | +7 | +2 |
+| Round of 16 | +10 | +2 |
+| Quarter-final | +15 | +2 |
+| Semi-final | +20 | +2 |
+| Final | +30 | +2 |
+
+A loss is 0 in every round.
 
 ### Strategic Notes
 
-- **European teams are premium assets.** Those +5 win bonuses add up fast.
+- **European teams are premium assets.** Eight league-stage matches at +5 a win add up fast, and knockout wins climb to +30.
 - **Deep runs are goldmines.** A team reaching the Champions League final plays 15+ European matches.
 - **Know who's in what.** Before your draft, know which teams qualified for which European competition. This is critical information.
 
@@ -164,15 +182,15 @@ The pinnacle of club football. Teams from across Europe compete in continental c
 
 ### Team A: Brighton (No Europe) — hypothetical December
 
-- 6 Premier League + 1 FA Cup
-- If they win everything: 6×+3 + 1×+4 = **+22 match result points**
+- 6 Premier League + 1 Carabao Cup quarter-final
+- If they win everything: 6×+3 + 1×+15 = **+33 match result points**
 
 ### Team B: Arsenal (Champions League) — same December
 
-- 5 Premier League + 2 Champions League + 1 FA Cup
-- If they win everything: 5×+3 + 2×+5 + 1×+4 = **+29 match result points**
+- 5 Premier League + 2 Champions League league-stage + 1 Carabao Cup quarter-final
+- If they win everything: 5×+3 + 2×+5 + 1×+15 = **+40 match result points**
 
-Even with one fewer league match, Arsenal's European football is worth **+7 more points** in pure win bonuses. *This is why European teams are drafted early.*
+Even with one fewer league match, Arsenal's European football is worth **+7 more points** in pure win bonuses, and that's before the knockout rounds, where a single European win is worth +7 to +30. *This is why European teams are drafted early.*
 
 ---
 
@@ -185,16 +203,17 @@ Cup matches (domestic and European knockouts) can go beyond 90 minutes.
 - Penalty shootout goals **do not count**
 
 **Match Result:**
-- The team that advances gets the **win bonus**
-- The team eliminated gets the **loss** (0 points)
+- If the match is decided in normal or extra time, it's scored as a normal win and loss
+- If it goes to penalties, the shootout winner gets the **win bonus** and the shootout loser gets the **draw** points
 
-**Example: FA Cup match goes to penalties**
+**Example: FA Cup fourth round goes to penalties**
 
 Manchester United 2-2 Liverpool (after ET). Liverpool wins 5-4 on penalties.
 
 - Liverpool GD: +2 scored, -2 conceded = **0**
-- Liverpool MRP: Cup win = **+4**
-- **Liverpool total: +4**
+- Liverpool MRP: FA Cup fourth-round (R32) win = **+7**
+- **Liverpool total: +7**
+- Manchester United GD: **0**, MRP: R32 draw = **+2**, **total: +2**
 
 ---
 
@@ -225,7 +244,7 @@ Yes. Each leg is scored independently.
 
 ### Is Conference League worth targeting?
 
-Yes, but with caveats. Conference League teams get the same +5 for a win as Champions League teams, but the teams in Conference League are generally weaker domestically. Still valuable compared to no European football.
+Yes, but with caveats. Conference League uses the same round-by-round points as the Champions League (+5 for a league-stage win, up to +30 for the final), but the teams in Conference League are generally weaker domestically. Still valuable compared to no European football.
 
 ### What if a team drops from Champions League to Europa League?
 
