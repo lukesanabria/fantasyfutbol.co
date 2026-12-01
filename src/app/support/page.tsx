@@ -406,9 +406,15 @@ export default function SupportPage() {
               <strong className="text-white">Delete Account</strong> and confirm.
             </p>
             <p className="text-[#ABABAB] mb-4">
-              This can&apos;t be undone. Your email address and display name are removed and you can no longer sign
-              in. Your past picks, lineups, and points stay in your leagues&apos; history as &quot;Deleted User&quot;, so
-              standings stay correct for everyone else.
+              This can&apos;t be undone. Your email address and display name are removed, your password stops working,
+              and your sign-in codes are deleted. You leave all your leagues right away, and your clubs return to free
+              agency from the next week. A league you run passes to its longest-standing admin or, if it has none, its
+              longest-standing member. If one of your leagues is in the middle of its draft, the draft finishes first,
+              with your remaining picks made automatically straight away. All notifications and Live Activities stop
+              immediately, so there&apos;s no need to turn them off in your phone&apos;s settings. Your notification
+              settings and in-app usage history are deleted. Bug reports you sent are kept with your name, email
+              address, and account link removed, and their screenshots are deleted. Your past picks, trades, and points
+              stay in your leagues&apos; history as &quot;DELETED USER&quot;.
             </p>
             <p className="text-[#828282] text-sm">
               More detail is in our <Link href="/privacy" className={linkClass}>Privacy Policy</Link>. Can&apos;t get
