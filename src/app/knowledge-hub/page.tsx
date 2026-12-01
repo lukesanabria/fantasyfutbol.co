@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { articles, categories, getArticlesByCategory } from '@/lib/articles';
 import { APP_STORE_URL, SOCIAL_LINKS } from '@/lib/links';
 import LegalLinks from '@/components/site/LegalLinks';
+import SiteNav from '@/components/site/SiteNav';
 
 export const metadata: Metadata = {
   title: 'Support — Fantasy Fútbol',
@@ -27,21 +28,7 @@ export default function KnowledgeHubPage() {
   return (
     <div className="bg-[#1E1E1E] text-white min-h-screen">
       {/* Navbar */}
-      <nav className="sticky top-0 z-50 bg-[#1E1E1E]/95 md:bg-[#1E1E1E]/80 md:backdrop-blur-md border-b border-[#2A2A2A]">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="text-2xl font-bold hover:text-[#00FF87] transition-colors">
-            Fantasy Fútbol
-          </Link>
-          <a
-            href={APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[#00FF87] text-[#1E1E1E] px-6 py-2 rounded-full font-semibold hover:bg-[#00FF87]/90 transition-colors text-sm md:text-base"
-          >
-            Download App
-          </a>
-        </div>
-      </nav>
+      <SiteNav />
 
       <main className="max-w-4xl mx-auto px-6 py-16">
 

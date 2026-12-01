@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import CopyCodeButton from '@/components/join/CopyCodeButton';
 import { APP_SCHEME, LEAGUE_CODE_PATTERN } from '@/lib/app-links';
-import { APP_STORE_URL } from '@/lib/links';
+import { APP_STORE_URL, WEB_APP_URL } from '@/lib/links';
 
 // Fallback for https://fantasyfutbol.co/join/<CODE> invite links. With the
 // app installed (1.0.8+), iOS and Android open the app directly and this page
@@ -50,12 +50,21 @@ export default async function JoinPage({ params }: PageProps) {
           <Link href="/" className="text-xl md:text-2xl font-bold hover:text-[#00FF87] transition-colors">
             Fantasy Fútbol
           </Link>
-          <Link
-            href="/knowledge-hub"
-            className="text-[#828282] hover:text-white transition-colors text-sm font-medium"
-          >
-            Learn the Game
-          </Link>
+          <div className="flex items-center gap-4 md:gap-6">
+            <Link
+              href="/knowledge-hub"
+              className="text-[#828282] hover:text-white transition-colors text-sm font-medium"
+            >
+              Learn the Game
+            </Link>
+            <a
+              href={WEB_APP_URL}
+              title="Fantasy Fútbol Desk: your leagues on desktop"
+              className="hidden sm:inline-block border border-[#00FF87] text-[#00FF87] px-4 md:px-6 py-[7px] rounded-full font-semibold hover:bg-[#00FF87]/10 transition-colors text-sm md:text-base"
+            >
+              Log in
+            </a>
+          </div>
         </div>
       </nav>
 
