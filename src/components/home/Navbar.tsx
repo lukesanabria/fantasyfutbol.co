@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { APP_STORE_URL } from '@/lib/links';
+import { APP_STORE_URL, WEB_APP_URL } from '@/lib/links';
 
 export default function Navbar() {
   const [blurred, setBlurred] = useState(false);
@@ -31,6 +31,13 @@ export default function Navbar() {
           >
             Learn the Game
           </Link>
+          <a
+            href={WEB_APP_URL}
+            title="Fantasy Fútbol Desk: your leagues on desktop"
+            className="hidden sm:inline-block border border-[#00FF87] text-[#00FF87] px-4 md:px-6 py-[7px] rounded-full font-semibold hover:bg-[#00FF87]/10 transition-colors text-sm md:text-base"
+          >
+            Log in
+          </a>
           <a
             href={APP_STORE_URL}
             target="_blank"

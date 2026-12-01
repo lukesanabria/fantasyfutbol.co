@@ -10,6 +10,7 @@ import {
   APP_STORE_URL,
   SUBSTACK_SUBSCRIBE_URL,
   SUBSTACK_URL,
+  WEB_APP_URL,
 } from '@/lib/links';
 import { getLatestPosts } from '@/lib/substack';
 
@@ -67,6 +68,13 @@ export default async function Home() {
                   className="text-[#00FF87] hover:text-white transition-colors"
                 >
                   Join the Android waitlist →
+                </a>
+                {/* Phones only: the navbar Log in is sm+ so it doesn't crowd the header. */}
+                <a
+                  href={WEB_APP_URL}
+                  className="sm:hidden text-sm text-[#828282] hover:text-white transition-colors"
+                >
+                  Already playing? Log in on the web
                 </a>
               </div>
             </FadeInSection>
