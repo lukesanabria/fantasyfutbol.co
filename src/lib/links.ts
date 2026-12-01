@@ -1,5 +1,8 @@
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6755744058';
 
+// Fantasy Fútbol Desk: read-only desktop web app, same login as the mobile app.
+export const WEB_APP_URL = 'https://app.fantasyfutbol.co';
+
 export const SUBSTACK_URL = 'https://fantasyfutbol.substack.com';
 export const SUBSTACK_FEED_URL = `${SUBSTACK_URL}/feed`;
 // Prefills the email from ?email= so the reader only has to confirm.
