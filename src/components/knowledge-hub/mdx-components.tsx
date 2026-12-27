@@ -1,5 +1,5 @@
 import type { MDXComponents } from 'mdx/types';
-import ScreenFigure, { ScreenImage } from '@/components/site/ScreenFigure';
+import ScreenFigure, { LineupScreens } from '@/components/site/ScreenFigure';
 import type { ScreenName } from '@/lib/screens';
 
 // <Screen name="league-table" caption="..." /> in an article; string props
@@ -24,14 +24,10 @@ function Screen({
   );
 }
 
-// Two narrow crops of the same screen, side by side at every width.
-function ScreenPair({ left, right, caption }: { left: ScreenName; right: ScreenName; caption: string }) {
+function Lineup({ caption }: { caption: string }) {
   return (
     <figure className="my-8 -mx-4 md:mx-0">
-      <div className="grid grid-cols-2 bg-ink">
-        <ScreenImage name={left} sizes="(min-width: 768px) 370px, 50vw" />
-        <ScreenImage name={right} sizes="(min-width: 768px) 370px, 50vw" />
-      </div>
+      <LineupScreens sizes="(min-width: 768px) 370px, 1px" />
       <figcaption className="mt-3 text-sm leading-snug text-paper-muted px-4 md:px-0">{caption}</figcaption>
     </figure>
   );
@@ -39,7 +35,7 @@ function ScreenPair({ left, right, caption }: { left: ScreenName; right: ScreenN
 
 export const mdxComponents: MDXComponents = {
   Screen,
-  ScreenPair,
+  Lineup,
   h2: ({ children }) => (
     <h2 className="headline headline-accented !normal-case text-[2.5rem] md:text-5xl mt-12 mb-5 pt-5 border-t-2 border-ink">
       {children}

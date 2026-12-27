@@ -14,14 +14,13 @@ mobile fantasy soccer app. Deployed to Vercel via git integration:
 
 ## Deliberate decisions — do not undo
 - **framer-motion was removed on purpose** (commit 72e080d, cut ~18% of JS).
-  Animation is one shared IntersectionObserver plus CSS fades, with
-  prefers-reduced-motion honored. Do not add an animation library.
-- Decorative blur/blend/pulse blobs are desktop-only; mobile gets a static
-  radial gradient. Navbar backdrop-blur is desktop-only. Performance decision.
-- The YouTube embed is a tap-to-play facade deferring ~1.3 MB until intent.
-  Do not replace it with a plain iframe.
+  The site has no scroll animation. Do not add an animation library.
+- The home page has no video embed. It shows app screens instead.
 - Social URLs live in `src/lib/links.ts`. Never hardcode one in a component.
-- Hero image is a drop-in file at `public/hero-screenshot.webp`.
+- App screens (hero included) are listed in `src/lib/screens.ts`, with files in
+  a dated folder under `public/app/`. Images are cached by URL, so put new
+  captures in a new dated folder; never overwrite a file. The link-preview image
+  is set in `src/lib/social.ts`. Crop screens only; never edit what one shows.
 - Substack feed is fetched server-side with 1h revalidate. No rss2json, no
   client-side feed fetching.
 
