@@ -20,7 +20,7 @@ export default function CopyCodeButton({ code }: { code: string }) {
     <button
       type="button"
       onClick={copy}
-      className="text-sm font-medium text-[#00FF87] hover:text-white transition-colors"
+      className="h-12 px-5 border-2 border-ink font-semibold hover:bg-white mb-2"
     >
       {copied ? 'Copied' : 'Copy code'}
     </button>

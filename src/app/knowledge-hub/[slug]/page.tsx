@@ -7,6 +7,7 @@ import type { Metadata } from 'next';
 import ArticleLayout from '@/components/knowledge-hub/ArticleLayout';
 import { mdxComponents } from '@/components/knowledge-hub/mdx-components';
 import { articles } from '@/lib/articles';
+import { SOCIAL_IMAGE } from '@/lib/social';
 
 interface ArticleFrontmatter {
   title: string;
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${article.title} — Fantasy Fútbol`,
       description: article.description,
       url: `/knowledge-hub/${slug}`,
+      images: [SOCIAL_IMAGE],
     },
   };
 }
@@ -60,7 +62,7 @@ export default async function ArticlePage({ params }: PageProps) {
   });
 
   return (
-    <ArticleLayout frontmatter={frontmatter}>
+    <ArticleLayout frontmatter={frontmatter} slug={slug}>
       {content}
     </ArticleLayout>
   );

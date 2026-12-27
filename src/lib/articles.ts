@@ -36,7 +36,7 @@ export const articles: ArticleMeta[] = [
     slug: 'how-points-are-scored',
     title: 'How Points Are Scored',
     category: 'Gameplay',
-    description: 'Your starting teams earn points from goals scored, goals conceded, and match results — across every competition.',
+    description: 'Your starting teams earn points from goals scored, goals conceded, and match results, across every competition.',
   },
   {
     slug: 'starting-5-vs-bench',
@@ -66,7 +66,7 @@ export const articles: ArticleMeta[] = [
     slug: 'competition-types',
     title: 'Competition Types',
     category: 'Gameplay',
-    description: 'Domestic leagues, cups, and European tournaments all count — with different point values for each.',
+    description: 'Domestic leagues, cups, and European tournaments all count, with different point values for each.',
   },
   {
     slug: 'understanding-the-tables',
@@ -79,7 +79,7 @@ export const articles: ArticleMeta[] = [
     slug: 'reading-match-cards',
     title: 'Reading Match Cards',
     category: 'App Guide',
-    description: 'Match cards show the result, score, competition, and fantasy points. Starter points appear bright; bench points appear faded.',
+    description: 'Match cards show the score, competition and fantasy points for each match, and which clubs are starting or on the bench.',
   },
 ];
 

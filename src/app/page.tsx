@@ -1,428 +1,384 @@
 import Link from 'next/link';
-import FadeInSection from '@/components/home/FadeInSection';
-import Navbar from '@/components/home/Navbar';
-import PhoneFrame from '@/components/home/PhoneFrame';
-import SocialLinks from '@/components/home/SocialLinks';
-import LegalLinks from '@/components/site/LegalLinks';
-import VideoFacade from '@/components/home/VideoFacade';
+import DeviceFrame from '@/components/home/PhoneFrame';
 import WaitlistForm from '@/components/home/WaitlistForm';
-import {
-  APP_STORE_URL,
-  SUBSTACK_SUBSCRIBE_URL,
-  SUBSTACK_URL,
-  WEB_APP_URL,
-} from '@/lib/links';
+import { ScreenImage } from '@/components/site/ScreenFigure';
+import SiteFooter from '@/components/site/SiteFooter';
+import SiteNav from '@/components/site/SiteNav';
+import { APP_STORE_URL, SUBSTACK_SUBSCRIBE_URL, SUBSTACK_URL } from '@/lib/links';
 import { getLatestPosts } from '@/lib/substack';
 
-// Placeholder — drop the real app screenshot at public/hero-screenshot.webp
-// (same filename = no code change needed).
-const HERO_SCREENSHOT = '/hero-screenshot.webp';
+const COMPETITIONS = [
+  { group: 'Leagues', names: ['Premier League', 'La Liga', 'Bundesliga', 'Serie A', 'Ligue 1'] },
+  {
+    group: 'Domestic cups',
+    names: ['FA Cup', 'Carabao Cup', 'Copa del Rey', 'DFB-Pokal', 'Coppa Italia', 'Coupe de France'],
+  },
+  { group: 'Europe', names: ['Champions League', 'Europa League', 'Conference League'] },
+];
+
+// Same values as /support#scoring and the scoring article.
+const RESULT_POINTS = [
+  ['League match', '+3', '+1'],
+  ['European league stage', '+5', '+2'],
+  ['European round of 16', '+10', '+2'],
+  ['European semi-final', '+20', '+2'],
+  ['European or domestic cup final', '+30', '+2'],
+];
+
+const COMPARISON = [
+  ['You draft', 'Whole clubs', 'Players', 'Players'],
+  ['Leagues covered', 'Five', 'One', 'One'],
+  ['Cups and European matches', 'Count', 'Don’t count', 'Don’t count'],
+];
+
+const wrap = 'max-w-[1400px] mx-auto px-4 md:px-8';
+const h2 = 'headline text-[clamp(3.25rem,7.5vw,6.5rem)]';
+const inkLink = 'font-semibold underline decoration-2 underline-offset-4 decoration-green hover:text-green';
+const paperLink = 'font-semibold underline decoration-2 underline-offset-4 decoration-green hover:text-paper-link';
 
 export default async function Home() {
   const posts = await getLatestPosts();
 
   return (
-    <div className="bg-[#1E1E1E] text-white">
-      <Navbar />
-
-      {/* HERO */}
-      <section className="relative min-h-screen flex items-center justify-center px-6 pt-28 pb-16 overflow-hidden">
-        {/* Gradient background: static radial gradients on mobile (blur +
-            mix-blend + infinite pulse are GPU killers on phones), animated
-            blobs on md+ */}
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute inset-0 md:hidden bg-[radial-gradient(ellipse_at_28%_30%,rgba(0,255,135,0.55),transparent_55%),radial-gradient(ellipse_at_75%_40%,rgba(20,83,45,0.6),transparent_55%),radial-gradient(ellipse_at_40%_75%,rgba(6,95,70,0.6),transparent_55%)]"></div>
-          <div className="hidden md:block">
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#00FF87] rounded-full mix-blend-multiply filter blur-[128px] animate-pulse"></div>
-            <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-green-900 rounded-full mix-blend-multiply filter blur-[128px] animate-pulse delay-1000"></div>
-            <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-emerald-800 rounded-full mix-blend-multiply filter blur-[128px] animate-pulse delay-500"></div>
-          </div>
-        </div>
-
-        <div className="relative max-w-6xl mx-auto z-10 grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-20 items-center">
-          <div className="text-center lg:text-left">
-            <FadeInSection>
-              <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-                Fantasy Soccer, Finally Done Right.
-              </h1>
-            </FadeInSection>
-
-            <FadeInSection delay={0.2}>
-              <p className="text-xl md:text-2xl text-[#828282] mb-10 max-w-3xl mx-auto lg:mx-0">
-                Draft entire clubs from Europe&apos;s top 5 leagues. Earn points across every competition: leagues, cups, and Champions League nights.
-              </p>
-            </FadeInSection>
-
-            <FadeInSection delay={0.4}>
-              <div className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start">
+    <>
+      <SiteNav />
+      <main id="content">
+        {/* COVER */}
+        <section className="on-green bg-green text-ink overflow-hidden">
+          <div className={`${wrap} pt-6 md:pt-8`}>
+            <h1 className="headline text-[20.5vw] sm:text-[20vw] md:text-[min(10.4vw,9.4rem)] md:whitespace-nowrap">
+              <span className="whitespace-nowrap">Draft clubs,</span>{' '}
+              <span className="whitespace-nowrap">not players.</span>
+            </h1>
+            <div className="mt-6 md:mt-8 grid md:grid-cols-12 gap-x-8 gap-y-10">
+              <div className="md:col-span-5 lg:col-span-4 md:pb-16">
+                <p className="text-lg md:text-xl lg:text-[1.625rem] leading-snug font-medium">
+                  Fantasy Fútbol is a season-long league with your friends. Draft 10 clubs from
+                  Europe&apos;s top five leagues, start five each week, and score from every match they
+                  play: league, cup and Europe.
+                </p>
                 <a
                   href={APP_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-[#00FF87] text-[#1E1E1E] px-8 py-4 rounded-full font-bold text-lg hover:bg-[#00FF87]/90 transition-all hover:scale-105"
+                  className="mt-7 flex md:inline-flex items-center justify-center h-14 px-5 lg:px-7 whitespace-nowrap bg-ink text-white text-lg font-semibold hover:bg-white hover:text-ink"
                 >
                   Download on the App Store
                 </a>
-                <a
-                  href="#waitlist"
-                  className="text-[#00FF87] hover:text-white transition-colors"
-                >
-                  Join the Android waitlist →
-                </a>
-                {/* Phones only: the navbar Log in is sm+ so it doesn't crowd the header. */}
-                <a
-                  href={WEB_APP_URL}
-                  className="sm:hidden text-sm text-[#828282] hover:text-white transition-colors"
-                >
-                  Already playing? Log in on the web
-                </a>
-              </div>
-            </FadeInSection>
-          </div>
-
-          <FadeInSection delay={0.3}>
-            <PhoneFrame className="w-56 sm:w-64 lg:w-72 mx-auto aspect-[9/19.5]">
-              <img
-                src={HERO_SCREENSHOT}
-                alt="Fantasy Fútbol app screenshot"
-                fetchPriority="high"
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            </PhoneFrame>
-          </FadeInSection>
-        </div>
-      </section>
-
-      {/* SEE IT IN ACTION */}
-      <section className="py-24 px-6 bg-[#171717]">
-        <div className="max-w-4xl mx-auto text-center">
-          <FadeInSection>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              See it in action.
-            </h2>
-            <p className="text-[#828282] text-xl mb-12">
-              From draft night to matchday, here&apos;s a tour of the app.
-            </p>
-          </FadeInSection>
-
-          <FadeInSection delay={0.2}>
-            <PhoneFrame className="w-64 sm:w-72 mx-auto aspect-[9/19.2]">
-              <VideoFacade />
-            </PhoneFrame>
-          </FadeInSection>
-        </div>
-      </section>
-
-      {/* THE PROBLEM */}
-      <section className="py-24 px-6">
-        <div className="max-w-6xl mx-auto">
-          <FadeInSection>
-            <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
-              Every other fantasy soccer game is broken.
-            </h2>
-          </FadeInSection>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            <FadeInSection delay={0.1}>
-              <div className="h-full bg-[#2A2A2A] border border-white/5 p-8 rounded-2xl">
-                <div className="flex items-center justify-center w-10 h-10 mb-5 rounded-full bg-red-500/10 text-red-400">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" className="w-5 h-5" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6L6 18" />
-                  </svg>
-                </div>
-                <p className="text-xl">FPL only covers one league</p>
-              </div>
-            </FadeInSection>
-
-            <FadeInSection delay={0.2}>
-              <div className="h-full bg-[#2A2A2A] border border-white/5 p-8 rounded-2xl">
-                <div className="flex items-center justify-center w-10 h-10 mb-5 rounded-full bg-red-500/10 text-red-400">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" className="w-5 h-5" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6L6 18" />
-                  </svg>
-                </div>
-                <p className="text-xl">Cup matches don&apos;t count anywhere</p>
-              </div>
-            </FadeInSection>
-
-            <FadeInSection delay={0.3}>
-              <div className="h-full bg-[#2A2A2A] border border-white/5 p-8 rounded-2xl">
-                <div className="flex items-center justify-center w-10 h-10 mb-5 rounded-full bg-red-500/10 text-red-400">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" className="w-5 h-5" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6L6 18" />
-                  </svg>
-                </div>
-                <p className="text-xl">You&apos;re drafting players, not teams</p>
-              </div>
-            </FadeInSection>
-          </div>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section id="how-it-works" className="py-24 px-6 bg-[#171717] scroll-mt-16">
-        <div className="max-w-6xl mx-auto">
-          <FadeInSection>
-            <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
-              Simple to learn. Deep to master.
-            </h2>
-          </FadeInSection>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            <FadeInSection delay={0.1}>
-              <div className="h-full bg-[#1E1E1E] border border-white/5 p-8 rounded-2xl">
-                <div className="text-[#00FF87] text-sm font-bold tracking-widest mb-6">01</div>
-                <h3 className="text-2xl font-bold mb-3">Draft Clubs</h3>
-                <p className="text-[#828282] text-lg">
-                  Pick teams from all 5 European leagues
+                <p className="mt-4 font-medium">
+                  Free on iPhone and iPad. On Android?{' '}
+                  <a href="#waitlist" className="underline decoration-2 underline-offset-4 hover:decoration-4">
+                    Join the waitlist
+                  </a>
+                  .
                 </p>
               </div>
-            </FadeInSection>
-
-            <FadeInSection delay={0.2}>
-              <div className="h-full bg-[#1E1E1E] border border-white/5 p-8 rounded-2xl">
-                <div className="text-[#00FF87] text-sm font-bold tracking-widest mb-6">02</div>
-                <h3 className="text-2xl font-bold mb-3">Pick Your Starting 5</h3>
-                <p className="text-[#828282] text-lg">
-                  Choose your lineup each week
-                </p>
+              <div className="md:col-span-7 lg:col-span-8 relative h-[135vw] sm:h-[110vw] md:h-[56vw] md:max-h-[800px]">
+                <DeviceFrame
+                  screen="ipad-scores"
+                  device="tablet"
+                  priority
+                  sizes="(min-width: 1400px) 740px, (min-width: 768px) 54vw, 1px"
+                  className="hidden md:block absolute top-0 right-[14%] w-[84%]"
+                />
+                <DeviceFrame
+                  screen="iphone-hero"
+                  priority
+                  sizes="(min-width: 1400px) 330px, (min-width: 768px) 24vw, 1px"
+                  className="hidden md:block absolute top-[14%] right-0 w-[37%]"
+                />
+                <DeviceFrame
+                  screen="iphone-scores"
+                  priority
+                  sizes="(min-width: 768px) 1px, 86vw"
+                  className="md:hidden absolute top-0 inset-x-0 mx-auto w-[86vw] sm:w-[70vw]"
+                />
               </div>
-            </FadeInSection>
-
-            <FadeInSection delay={0.3}>
-              <div className="h-full bg-[#1E1E1E] border border-white/5 p-8 rounded-2xl">
-                <div className="text-[#00FF87] text-sm font-bold tracking-widest mb-6">03</div>
-                <h3 className="text-2xl font-bold mb-3">Earn Points</h3>
-                <p className="text-[#828282] text-lg">
-                  Win points on match results and goals across every competition
-                </p>
-              </div>
-            </FadeInSection>
+            </div>
           </div>
+        </section>
 
-          <FadeInSection delay={0.4}>
-            <p className="text-center mt-16 text-lg text-white max-w-2xl mx-auto">
-              Live scores for every competition, waivers and trades, and a home-screen widget and Live Activities so you never miss a matchday.
-            </p>
-            <p className="text-center mt-6 text-[#828282]">
-              Want the full breakdown?{' '}
-              <Link href="/knowledge-hub" className="text-[#00FF87] hover:text-white transition-colors">
-                Explore the Knowledge Hub →
-              </Link>
-            </p>
-          </FadeInSection>
-        </div>
-      </section>
+        {/* STARTING FIVE */}
+        <section id="how-it-works" className="on-ink bg-ink scroll-mt-4">
+          <div className="max-w-[1400px] mx-auto pt-16 md:pt-28 pb-14 md:pb-24 grid lg:grid-cols-12 gap-x-8 gap-y-10">
+            <div className="px-4 md:px-8 lg:pr-0 lg:col-span-5">
+              <h2 className={h2}>Own ten clubs, start five</h2>
+              <p className="mt-6 text-lg leading-relaxed text-ink-muted">
+                A snake draft splits up the 96 clubs: 10 each, and once a club is gone it&apos;s gone. Then
+                every week you pick the five that count.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed">
+                Lineups lock Monday at 11:59 PM Pacific. Forget, and last week&apos;s five carry over.
+              </p>
+              <p className="mt-6">
+                <Link href="/knowledge-hub/starting-5-vs-bench" className={inkLink}>
+                  How to choose your five
+                </Link>
+              </p>
+            </div>
+            <div className="lg:col-span-7 grid grid-cols-2 md:px-4 lg:pl-0 lg:self-center">
+              <ScreenImage name="lineup-starters" sizes="(min-width: 1400px) 400px, 50vw" />
+              <ScreenImage name="lineup-bench" sizes="(min-width: 1400px) 400px, 50vw" />
+            </div>
+          </div>
+        </section>
 
-      {/* WHY WE'RE DIFFERENT */}
-      <section className="py-24 px-6">
-        <div className="max-w-6xl mx-auto">
-          <FadeInSection>
-            <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
-              Built for real European football fans.
-            </h2>
-          </FadeInSection>
-
-          <FadeInSection delay={0.2}>
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse">
+        {/* SCORING */}
+        <section className="on-paper bg-paper text-ink">
+          <div className={`${wrap} py-16 md:py-28 grid lg:grid-cols-12 gap-x-12 gap-y-12`}>
+            <div className="lg:col-span-7">
+              <h2 className={h2}>Every goal moves the table</h2>
+              <p className="mt-6 text-lg leading-relaxed max-w-2xl">
+                Your clubs earn a point for each goal they score and lose one for each they concede. Win or
+                draw and there&apos;s more, and cup and European wins are worth more the deeper the round.
+              </p>
+              <table className="mt-10 w-full text-left tabular-nums">
                 <thead>
-                  <tr className="border-b border-[#2A2A2A]">
-                    <th className="text-left py-4 px-4 text-[#828282] font-semibold"></th>
-                    <th className="py-4 px-4 text-[#00FF87] font-bold">Fantasy Fútbol</th>
-                    <th className="py-4 px-4 text-[#828282] font-semibold">FPL</th>
-                    <th className="py-4 px-4 text-[#828282] font-semibold">Fantasy La Liga</th>
+                  <tr className="border-b-2 border-ink align-bottom">
+                    <th scope="col" className="py-3 pr-4 font-semibold">Result</th>
+                    <th scope="col" className="py-3 px-3 text-right font-semibold">Win</th>
+                    <th scope="col" className="py-3 pl-3 text-right font-semibold">Draw</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-[#2A2A2A]">
-                    <td className="py-4 px-4">Team-based drafting</td>
-                    <td className="py-4 px-4 text-center text-[#00FF87] text-xl font-bold">✓</td>
-                    <td className="py-4 px-4 text-center text-[#555555] text-xl">✗</td>
-                    <td className="py-4 px-4 text-center text-[#555555] text-xl">✗</td>
-                  </tr>
-                  <tr className="border-b border-[#2A2A2A]">
-                    <td className="py-4 px-4">All 5 leagues</td>
-                    <td className="py-4 px-4 text-center text-[#00FF87] text-xl font-bold">✓</td>
-                    <td className="py-4 px-4 text-center text-[#555555] text-xl">✗</td>
-                    <td className="py-4 px-4 text-center text-[#555555] text-xl">✗</td>
-                  </tr>
-                  <tr className="border-b border-[#2A2A2A]">
-                    <td className="py-4 px-4">Cups & European tournaments</td>
-                    <td className="py-4 px-4 text-center text-[#00FF87] text-xl font-bold">✓</td>
-                    <td className="py-4 px-4 text-center text-[#555555] text-xl">✗</td>
-                    <td className="py-4 px-4 text-center text-[#555555] text-xl">✗</td>
-                  </tr>
+                  {RESULT_POINTS.map(([label, win, draw]) => (
+                    <tr key={label} className="border-b border-paper-line">
+                      <th scope="row" className="py-3 pr-4 font-normal md:text-lg">{label}</th>
+                      <td className="py-1 px-3 text-right headline text-4xl">{win}</td>
+                      <td className="py-1 pl-3 text-right headline text-4xl">{draw}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
+              <p className="mt-6 max-w-2xl">
+                So Bayern beating Freiburg 3–0 in the Bundesliga is +3 for the goals and +3 for the win: six
+                points. A defeat earns nothing, and a heavy one costs you.{' '}
+                <Link href="/knowledge-hub/how-points-are-scored" className={paperLink}>
+                  Every round, every cup
+                </Link>
+              </p>
             </div>
-          </FadeInSection>
-        </div>
-      </section>
+            <div className="lg:col-span-5 -mx-4 sm:mx-auto lg:mx-0 sm:w-[420px] lg:w-auto">
+              <DeviceFrame
+                screen="iphone-match"
+                sizes="(min-width: 1024px) 420px, (min-width: 640px) 420px, 92vw"
+                className="w-[86vw] mx-auto sm:w-full lg:max-w-[420px] lg:ml-auto lg:mr-0"
+              />
+              <p className="mt-4 text-sm text-paper-muted px-4 sm:px-0 lg:max-w-[420px] lg:ml-auto">
+                Each match shows what every goal was worth, and to whom.
+              </p>
+            </div>
+          </div>
+        </section>
 
-      {/* THE COMMISSIONER'S REPORT */}
-      <section className="py-24 px-6 bg-[#171717]">
-        <div className="max-w-6xl mx-auto">
-          <FadeInSection>
-            <h2 className="text-4xl md:text-5xl font-bold text-center mb-6">
-              The Commissioner&apos;s Report
-            </h2>
-            <p className="text-[#828282] text-xl text-center mb-16">
-              News, strategy, and game updates from the First Commissioner.
-            </p>
-          </FadeInSection>
-
-          {posts.length > 0 ? (
-            <div className="grid md:grid-cols-3 gap-8 mb-16">
-              {posts.map((post, index) => (
-                <FadeInSection key={post.link} delay={0.1 * (index + 1)}>
-                  <a
-                    href={post.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex flex-col h-full bg-[#2A2A2A] border border-white/5 p-8 rounded-2xl hover:bg-[#333333] hover:border-[#00FF87]/20 transition-colors"
-                  >
-                    {post.date && (
-                      <time className="text-sm text-[#828282] mb-3">{post.date}</time>
-                    )}
-                    <h3 className="text-xl font-bold mb-4 flex-1">{post.title}</h3>
-                    <span className="text-[#00FF87] text-sm font-medium">
-                      Read on Substack →
-                    </span>
-                  </a>
-                </FadeInSection>
+        {/* COMPETITIONS */}
+        <section className="on-green bg-green text-ink">
+          <div className={`${wrap} py-14 md:py-20`}>
+            <h2 className="headline text-[clamp(2.75rem,5vw,4.5rem)]">14 competitions, one score</h2>
+            <div className="mt-8 grid md:grid-cols-3 gap-x-8 gap-y-8">
+              {COMPETITIONS.map(({ group, names }) => (
+                <div key={group} className="border-t-2 border-ink pt-3">
+                  <h3 className="font-semibold">{group}</h3>
+                  <p className="mt-2 headline text-3xl md:text-4xl leading-none text-pretty">{names.join(', ')}</p>
+                </div>
               ))}
             </div>
-          ) : (
-            <FadeInSection>
-              <p className="text-center text-[#828282] mb-16">
-                <a
-                  href={SUBSTACK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#00FF87] hover:text-white transition-colors"
-                >
-                  Read the latest on Substack →
-                </a>
-              </p>
-            </FadeInSection>
-          )}
+          </div>
+        </section>
 
-          <FadeInSection delay={0.4}>
-            <div className="max-w-md mx-auto text-center">
-              <h3 className="text-xl font-bold mb-2">Get the Commissioner&apos;s Report</h3>
-              <p className="text-[#828282] mb-6">New posts straight to your inbox. Free on Substack.</p>
-              <form
-                action={SUBSTACK_SUBSCRIBE_URL}
-                target="_blank"
-                className="flex flex-col sm:flex-row gap-3"
-              >
+        {/* TABLE */}
+        <section className="on-ink bg-ink overflow-hidden">
+          <div className={`${wrap} pt-16 md:pt-28 grid lg:grid-cols-12 gap-x-10 gap-y-10`}>
+            <div className="lg:col-span-5 lg:pb-28">
+              <h2 className={h2}>One table all season</h2>
+              <p className="mt-6 text-lg leading-relaxed text-ink-muted">
+                No head-to-head matchups. Everyone&apos;s points go into one table, and whoever is top at the
+                end of the season wins the league. Until then, only first place knows ball.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-ink-muted">
+                Each manager&apos;s record keeps the rest: weeks won, biggest week, and the points you left on
+                the bench.
+              </p>
+              <p className="mt-6">
+                <Link href="/knowledge-hub/understanding-the-tables" className={inkLink}>
+                  How the tables work
+                </Link>
+              </p>
+            </div>
+            <div className="lg:col-span-7 relative h-[128vw] sm:h-[90vw] lg:h-auto lg:min-h-[640px]">
+              <DeviceFrame
+                screen="ipad-table"
+                device="tablet"
+                sizes="(min-width: 1400px) 900px, (min-width: 1024px) 58vw, (min-width: 768px) 94vw, 1px"
+                className="hidden md:block absolute top-0 left-0 w-full"
+              />
+              <DeviceFrame
+                screen="iphone-record"
+                sizes="86vw"
+                className="md:hidden absolute top-0 left-0 right-0 mx-auto w-[86vw] sm:w-[60vw]"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* TRADES AND WAIVERS */}
+        <section className="on-paper bg-paper text-ink">
+          <div className={`${wrap} py-16 md:py-28 grid md:grid-cols-2 lg:grid-cols-12 gap-x-10 gap-y-12 lg:items-end`}>
+            <div className="md:col-span-2 lg:col-span-4 lg:self-start">
+              <h2 className={h2}>Trades and waivers</h2>
+              <p className="mt-6 text-lg leading-relaxed">
+                Offer up to three clubs for up to three of theirs. Put in claims for clubs nobody owns; they
+                run every Monday at 9 AM Eastern, and whatever is left is first come, first served.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed">
+                The league&apos;s owner or an admin can veto a trade. Trading closes at the end of March.
+              </p>
+              <p className="mt-6">
+                <Link href="/knowledge-hub/waivers-and-trades" className={paperLink}>
+                  Waivers and trades in full
+                </Link>
+              </p>
+            </div>
+            <div className="lg:col-span-4">
+              <DeviceFrame
+                screen="iphone-trades"
+                sizes="(min-width: 768px) 400px, 86vw"
+                className="mx-auto w-[86vw] max-w-[400px] md:w-full"
+              />
+            </div>
+            <div className="lg:col-span-4">
+              <DeviceFrame
+                screen="iphone-waivers"
+                sizes="(min-width: 768px) 400px, 86vw"
+                className="mx-auto w-[86vw] max-w-[400px] md:w-full"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* COMPARISON */}
+        <section className="on-paper bg-paper text-ink">
+          <div className={`${wrap} pb-16 md:pb-28`}>
+            <div className="border-t-2 border-ink pt-8 grid lg:grid-cols-12 gap-x-10 gap-y-6">
+              <h2 className="headline text-[clamp(2.5rem,4vw,3.75rem)] lg:col-span-4">
+                If you already play something else
+              </h2>
+              <div className="lg:col-span-8">
+                <table className="w-full text-left text-sm sm:text-base md:text-lg">
+                  <thead>
+                    <tr className="border-b-2 border-ink align-bottom">
+                      <td className="py-3" />
+                      <th scope="col" className="py-3 px-2 md:px-4 font-semibold">Fantasy Fútbol</th>
+                      <th scope="col" className="py-3 px-2 md:px-4 font-semibold">FPL</th>
+                      <th scope="col" className="py-3 pl-2 md:pl-4 font-semibold">Fantasy La Liga</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {COMPARISON.map(([label, us, fpl, liga]) => (
+                      <tr key={label} className="border-b border-paper-line align-top">
+                        <th scope="row" className="py-4 pr-2 font-normal">{label}</th>
+                        <td className="py-4 px-2 md:px-4 font-bold">{us}</td>
+                        <td className="py-4 px-2 md:px-4 text-paper-muted">{fpl}</td>
+                        <td className="py-4 pl-2 md:pl-4 text-paper-muted">{liga}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* THE COMMISSIONER'S REPORT */}
+        <section className="on-ink bg-ink">
+          <div className={`${wrap} py-16 md:py-24 grid lg:grid-cols-12 gap-x-12 gap-y-10`}>
+            <div className="lg:col-span-5">
+              <h2 className="headline text-[clamp(3rem,6vw,5.25rem)]">The Commissioner&apos;s Report</h2>
+              <p className="mt-5 text-lg text-ink-muted">
+                News, strategy and game updates from the First Commissioner. Free on Substack.
+              </p>
+              <form action={SUBSTACK_SUBSCRIBE_URL} target="_blank" className="mt-7 flex flex-col sm:flex-row">
                 <input
                   type="email"
                   name="email"
                   required
                   placeholder="Enter your email"
-                  aria-label="Email address"
-                  className="flex-1 px-6 py-3 bg-[#2A2A2A] border border-[#3A3A3A] rounded-full text-white placeholder-[#828282] focus:outline-none focus:border-[#00FF87]"
+                  aria-label="Email address for the Commissioner's Report"
+                  className="sm:flex-1 min-w-0 h-14 px-4 bg-ink text-white border-2 border-white placeholder-ink-muted"
                 />
                 <button
                   type="submit"
-                  className="bg-[#00FF87] text-[#1E1E1E] px-8 py-3 rounded-full font-bold hover:bg-[#00FF87]/90 transition-colors"
+                  className="h-14 px-6 bg-white text-ink border-2 border-white font-semibold hover:bg-green hover:border-green"
                 >
                   Subscribe
                 </button>
               </form>
             </div>
-          </FadeInSection>
-        </div>
-      </section>
-
-      {/* JOIN THE COMMUNITY */}
-      <section className="py-24 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <FadeInSection>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Join the community.
-            </h2>
-            <p className="text-[#828282] text-xl mb-12">
-              Banter, highlights, and game updates, wherever you hang out.
-            </p>
-          </FadeInSection>
-
-          <FadeInSection delay={0.2}>
-            <SocialLinks variant="strip" />
-          </FadeInSection>
-        </div>
-      </section>
-
-      {/* DOWNLOAD CTA */}
-      <section id="waitlist" className="py-24 px-6 bg-[#171717] scroll-mt-16">
-        <div className="max-w-2xl mx-auto text-center">
-          <FadeInSection>
-            <h2 className="text-4xl md:text-5xl font-bold mb-8">
-              Your squad is waiting.
-            </h2>
-          </FadeInSection>
-
-          <FadeInSection delay={0.2}>
-            <a
-              href={APP_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block mb-12"
-            >
-              <img
-                src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/en-us?size=250x83"
-                alt="Download on the App Store"
-                className="h-14"
-              />
-            </a>
-          </FadeInSection>
-
-          <FadeInSection delay={0.3}>
-            <p className="text-[#828282] mb-6">On Android? Get notified at launch.</p>
-            <WaitlistForm />
-          </FadeInSection>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="py-12 px-6 border-t border-[#2A2A2A]">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-6">
-            <div className="text-[#828282]">Fantasy Fútbol © 2026</div>
-            <div className="flex gap-6 text-[#828282]">
-              <a href="#how-it-works" className="hover:text-white transition-colors">
-                How It Works
-              </a>
-              <Link href="/knowledge-hub" className="hover:text-white transition-colors">
-                Knowledge Hub
-              </Link>
-              <a
-                href={SUBSTACK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-              >
-                Substack
-              </a>
-              <a
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-              >
-                Download
-              </a>
+            <div className="lg:col-span-7">
+              {posts.length > 0 ? (
+                <ol className="border-t-2 border-white">
+                  {posts.map((post) => (
+                    <li key={post.link} className="border-b border-ink-line">
+                      <a
+                        href={post.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="grid sm:grid-cols-[8rem_1fr] gap-x-6 gap-y-1 py-5 items-baseline hover:text-green"
+                      >
+                        <time className="text-sm text-ink-muted">{post.date}</time>
+                        <span className="text-xl md:text-2xl font-semibold leading-snug">{post.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="border-t-2 border-white pt-5">
+                  <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer" className={inkLink}>
+                    Read the latest on Substack
+                  </a>
+                </p>
+              )}
             </div>
-            <SocialLinks variant="footer" />
           </div>
-          <LegalLinks />
-          <p className="text-center text-sm text-[#828282]">
-            Not affiliated with any football league or governing body.
-          </p>
-        </div>
-      </footer>
-    </div>
+        </section>
+
+        {/* GET THE APP */}
+        <section id="waitlist" className="on-green bg-green text-ink overflow-hidden">
+          <div className={`${wrap} py-16 md:py-24 grid lg:grid-cols-2 gap-x-12 gap-y-12`}>
+            <div>
+              <h2 className="headline text-[clamp(4rem,10vw,9rem)]">Get your league together</h2>
+            </div>
+            <div className="lg:self-end space-y-10">
+              <div>
+                <h3 className="text-xl font-bold">iPhone and iPad</h3>
+                <p className="mt-1">Three to nine managers. One of you starts the league and shares the code.</p>
+                <a
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 flex sm:inline-flex items-center justify-center h-14 px-7 bg-ink text-white text-lg font-semibold hover:bg-white hover:text-ink"
+                >
+                  Download on the App Store
+                </a>
+              </div>
+              <div className="border-t-2 border-ink pt-6">
+                <h3 className="text-xl font-bold">Android</h3>
+                <p className="mt-1 mb-4">Not out yet. Leave your email and we&apos;ll tell you when it is.</p>
+                <WaitlistForm />
+              </div>
+            </div>
+          </div>
+          <div className="md:hidden relative h-[118vw] overflow-hidden">
+            <DeviceFrame
+              screen="ipad-scores"
+              device="tablet"
+              sizes="(min-width: 768px) 1px, 170vw"
+              className="absolute top-0 left-4 w-[170vw]"
+            />
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

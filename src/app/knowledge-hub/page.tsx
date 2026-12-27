@@ -1,9 +1,13 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { articles, categories, getArticlesByCategory } from '@/lib/articles';
-import { APP_STORE_URL, SOCIAL_LINKS } from '@/lib/links';
-import LegalLinks from '@/components/site/LegalLinks';
-import SiteNav from '@/components/site/SiteNav';
+import { categories, getArticlesByCategory } from '@/lib/articles';
+import { SOCIAL_LINKS } from '@/lib/links';
+import { SOCIAL_IMAGE } from '@/lib/social';
+import ContactTable from '@/components/site/ContactTable';
+import PageSection from '@/components/site/PageSection';
+import PageShell from '@/components/site/PageShell';
+import QuestionList from '@/components/site/QuestionList';
+import ScreenFigure from '@/components/site/ScreenFigure';
 
 export const metadata: Metadata = {
   title: 'Support — Fantasy Fútbol',
@@ -12,274 +16,161 @@ export const metadata: Metadata = {
     title: 'Support — Fantasy Fútbol',
     description: 'Get help with Fantasy Fútbol. Contact us, browse FAQs, and find guides in the Knowledge Hub.',
     url: '/knowledge-hub',
+    images: [SOCIAL_IMAGE],
   },
 };
 
 const SUBSTACK_PROFILE_URL = SOCIAL_LINKS.find((l) => l.icon === 'substack')?.url;
 const X_URL = SOCIAL_LINKS.find((l) => l.icon === 'x')?.url;
 
+const linkClass = 'font-medium underline decoration-2 underline-offset-4 decoration-green hover:text-paper-link';
+
 const categoryDescriptions: Record<string, string> = {
   'Getting Started': 'New to the game? Start here.',
-  'Gameplay': 'Deep dives on scoring, lineups, and strategy.',
-  'App Guide': 'How to navigate and use the app.',
+  'Gameplay': 'Scoring, lineups, moves and tables.',
+  'App Guide': 'Finding your way around the app.',
 };
+
+const FAQS = [
+  {
+    q: 'How do I join a league?',
+    a: "Get a League ID from whoever invited you, then tap \"Join a League\" and enter the code. You'll be added instantly.",
+  },
+  {
+    q: 'How does scoring work?',
+    a: 'You earn points from your Starting 5\'s match results: +1 per goal scored, -1 per goal conceded, plus bonus points for wins and draws (+3 for a league win; cup and European wins are worth more the deeper the round, from +3 up to +30 for a final).',
+  },
+  {
+    q: 'How do I draft teams?',
+    a: "Your League Admin will schedule the draft. When it's your turn, tap the green \"Draft\" button next to the team you want. You'll draft 10 teams total in a snake draft format.",
+  },
+  {
+    q: "I didn't receive my verification email",
+    a: "Check your spam/junk folder first. If it's not there, wait a few minutes and try again. Still nothing? Email us at hello@fantasyfutbol.co and we'll help.",
+  },
+  {
+    q: 'Can I change my Starting 5?',
+    a: 'Yes, but only for next week. Go to My Team, move to next week, and use the Move/Here buttons to swap teams. Changes lock Monday at 11:59 PM Pacific, shown in your local time in the app.',
+  },
+  {
+    q: 'What if I miss the draft?',
+    a: "If you don't pick within your allotted time, the system auto-drafts the highest-ranked available team based on last season's league standings.",
+  },
+  {
+    q: 'Can I add, drop or trade clubs?',
+    a: 'Yes. Open Waivers & Trades from the top right of My Team. Claims run every Monday at 9 AM Eastern, and moves count from the following week.',
+  },
+  {
+    q: 'Is there a widget?',
+    a: "Yes. Add the Fantasy Fútbol \"This week\" widget from your phone's home screen. On iPhone, Live Activities show your clubs' matches and the live draft on the Lock Screen.",
+  },
+  {
+    q: 'The app says I need to update.',
+    a: 'Update from the App Store to keep playing. Older versions stop working once a new version is required.',
+  },
+];
 
 export default function KnowledgeHubPage() {
   return (
-    <div className="bg-[#1E1E1E] text-white min-h-screen">
-      {/* Navbar */}
-      <SiteNav />
-
-      <main className="max-w-4xl mx-auto px-6 py-16">
-
-        {/* Header */}
-        <div className="mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Fantasy Fútbol Support
-          </h1>
-          <p className="text-[#828282] text-xl">
-            Welcome to Fantasy Fútbol support. We're here to help you get the most out of the game.
-          </p>
-        </div>
-
-        {/* Contact Us */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-6 pl-4 border-l-4 border-[#00FF87]">Contact Us</h2>
-          <div className="grid md:grid-cols-3 gap-4">
-            <a
-              href="mailto:hello@fantasyfutbol.co"
-              className="bg-[#2A2A2A] rounded-2xl p-6 hover:bg-[#333333] transition-colors group"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 text-[#00FF87] mb-3" aria-hidden="true">
-                <path d="M4 6h16v12H4zM4 7l8 6 8-6" />
-              </svg>
-              <div className="font-semibold mb-1">Email</div>
-              <div className="text-[#828282] text-sm group-hover:text-[#00FF87] transition-colors">
-                hello@fantasyfutbol.co
-              </div>
-              <div className="text-[#828282] text-xs mt-2">Response within 24–48 hours</div>
-            </a>
-              <a
-                href={SUBSTACK_PROFILE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#2A2A2A] rounded-2xl p-6 hover:bg-[#333333] transition-colors group"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-[#00FF87] mb-4" aria-hidden="true">
-                  <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
-                </svg>
-                <div className="font-semibold mb-1">Substack</div>
-                <div className="text-[#828282] text-sm group-hover:text-[#00FF87] transition-colors">
-                  The Commissioner&apos;s Report
-                </div>
-                <div className="text-[#828282] text-xs mt-2">News and game updates</div>
+    <PageShell>
+      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
+        <header className="pt-10 md:pt-14 pb-10 md:pb-14 grid lg:grid-cols-12 gap-x-12 gap-y-8 items-end">
+          <div className="lg:col-span-7">
+            <h1 className="headline text-[clamp(4.5rem,12vw,10.5rem)]">Knowledge Hub</h1>
+            <p className="mt-6 text-xl max-w-xl">
+              Twelve short guides to Fantasy Fútbol, from your first league to the last waiver run. If you need
+              a person,{' '}
+              <a href="#contact" className={linkClass}>
+                here&apos;s how to reach us
               </a>
-            <a
-              href={X_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-[#2A2A2A] rounded-2xl p-6 hover:bg-[#333333] transition-colors group"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-[#00FF87] mb-4" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-              <div className="font-semibold mb-1">X</div>
-              <div className="text-[#828282] text-sm group-hover:text-[#00FF87] transition-colors">
-                @fantfutbol
-              </div>
-              <div className="text-[#828282] text-xs mt-2">Follow for updates</div>
-            </a>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-6 pl-4 border-l-4 border-[#00FF87]">
-            Frequently Asked Questions
-          </h2>
-          <div className="space-y-4">
-            {[
-              {
-                q: 'How do I join a league?',
-                a: "Get a League ID from whoever invited you, then tap \"Join a League\" and enter the code. You'll be added instantly.",
-              },
-              {
-                q: 'How does scoring work?',
-                a: 'You earn points from your Starting 5\'s match results: +1 per goal scored, -1 per goal conceded, plus bonus points for wins and draws (+3 for a league win; cup and European wins are worth more the deeper the round, from +3 up to +30 for a final).',
-              },
-              {
-                q: 'How do I draft teams?',
-                a: "Your League Admin will schedule the draft. When it's your turn, tap the green \"Draft\" button next to the team you want. You'll draft 10 teams total in a snake draft format.",
-              },
-              {
-                q: "I didn't receive my verification email",
-                a: "Check your spam/junk folder first. If it's not there, wait a few minutes and try again. Still nothing? Email us at hello@fantasyfutbol.co and we'll help.",
-              },
-              {
-                q: 'Can I change my Starting 5?',
-                a: 'Yes, but only for future weeks. Go to My Team, toggle to next week, and use the Move/Here buttons to swap teams. Changes lock Monday at 11:59 PM Pacific, shown in your local time in the app.',
-              },
-              {
-                q: 'What if I miss the draft?',
-                a: "If you don't pick within your allotted time, the system auto-drafts the highest-ranked available team based on last season's league standings.",
-              },
-              {
-                q: 'Can I add, drop or trade clubs?',
-                a: 'Yes. Open Waivers & Trades from the top right of My Team. Claims run every Monday at 9 AM Eastern, and moves count from the following week.',
-              },
-              {
-                q: 'Is there a widget?',
-                a: "Yes. Add the Fantasy Fútbol \"This week\" widget from your phone's home screen. On iPhone, Live Activities show your live match-day points and your draft turn on the Lock Screen.",
-              },
-              {
-                q: 'The app says I need to update.',
-                a: 'Update from the App Store to keep playing. Older versions stop working once a new version is required.',
-              },
-            ].map(({ q, a }) => (
-              <div key={q} className="bg-[#2A2A2A] rounded-2xl p-6">
-                <div className="font-semibold text-white mb-2">{q}</div>
-                <div className="text-[#828282] leading-relaxed">{a}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Report a Bug */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-6 pl-4 border-l-4 border-[#00FF87]">Report a Bug</h2>
-          <div className="bg-[#2A2A2A] rounded-2xl p-6">
-            <p className="text-[#ABABAB] mb-4">
-              Found something broken? Shake your phone in the app to report it, or email us at{' '}
-              <a href="mailto:hello@fantasyfutbol.co" className="text-[#00FF87] hover:underline">
-                hello@fantasyfutbol.co
-              </a>{' '}
-              with:
+              .
             </p>
-            <ul className="space-y-2 text-[#828282]">
-              {[
-                'Your device (e.g., iPhone 14, iPad Pro)',
-                'Your iOS or Android version',
-                'What you were trying to do',
-                'What happened instead',
-                'Screenshots if possible',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span className="text-[#00FF87] mt-0.5">•</span>
-                  <span>{item}</span>
+          </div>
+          <ScreenFigure
+            name="match-header"
+            sizes="(min-width: 1024px) 540px, 100vw"
+            className="lg:col-span-5 -mx-4 md:mx-0"
+            caption="One match, two managers. Arsenal count for you; Kofi left Everton on the bench."
+            captionClassName="text-paper-muted px-4 md:px-0"
+          />
+        </header>
+
+        {categories.map((category) => (
+          <section key={category} className="border-t-2 border-ink pt-6 pb-12 md:pb-16 grid lg:grid-cols-12 gap-x-12 gap-y-5">
+            <div className="lg:col-span-4">
+              <h2 className="headline text-[2.75rem] md:text-6xl lg:text-[3.25rem]">{category}</h2>
+              <p className="mt-2 text-paper-muted">{categoryDescriptions[category]}</p>
+            </div>
+            <ul className="lg:col-span-8 border-t border-paper-line lg:border-t-0 lg:-mt-5">
+              {getArticlesByCategory(category).map((article) => (
+                <li key={article.slug} className="border-b border-paper-line">
+                  <Link
+                    href={`/knowledge-hub/${article.slug}`}
+                    className="group grid md:grid-cols-[2fr_3fr] gap-x-10 gap-y-1.5 py-5 items-baseline"
+                  >
+                    <span className="text-xl md:text-2xl font-bold leading-tight underline decoration-transparent decoration-[3px] underline-offset-4 group-hover:decoration-green">
+                      {article.title}
+                    </span>
+                    <span className="leading-relaxed text-paper-muted group-hover:text-ink">{article.description}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
-            <p className="text-[#828282] mt-4">We'll investigate and get back to you.</p>
-          </div>
-        </section>
+          </section>
+        ))}
 
-        {/* Knowledge Hub */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-2 pl-4 border-l-4 border-[#00FF87]">Knowledge Hub</h2>
-          <p className="text-[#828282] mb-8 pl-5">
-            Looking for more detailed guides? Browse our full Knowledge Hub below.
+        <PageSection title="Quick answers">
+          <QuestionList items={FAQS} />
+          <p className="mt-6">
+            More in{' '}
+            <Link href="/support" className={linkClass}>
+              Support
+            </Link>
+            , including the full scoring tables and how to delete your account.
           </p>
+        </PageSection>
 
-          <div className="space-y-10">
-            {categories.map((category) => (
-              <div key={category}>
-                <div className="flex items-baseline gap-3 mb-4">
-                  <h3 className="text-xl font-bold text-white">{category}</h3>
-                  <span className="text-[#828282] text-sm">{categoryDescriptions[category]}</span>
-                </div>
-                <div className="grid md:grid-cols-2 gap-3">
-                  {getArticlesByCategory(category).map((article) => (
-                    <Link
-                      key={article.slug}
-                      href={`/knowledge-hub/${article.slug}`}
-                      className="bg-[#2A2A2A] rounded-xl p-5 hover:bg-[#333333] transition-colors group border border-transparent hover:border-[#00FF87]/20"
-                    >
-                      <div className="font-semibold text-white group-hover:text-[#00FF87] transition-colors mb-1">
-                        {article.title}
-                      </div>
-                      <div className="text-[#828282] text-sm leading-relaxed">
-                        {article.description}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        <PageSection id="contact" title="Contact">
+          <ContactTable
+            rows={[
+              {
+                label: 'Email',
+                href: 'mailto:hello@fantasyfutbol.co',
+                value: 'hello@fantasyfutbol.co',
+                note: 'Response within 24–48 hours',
+              },
+              { label: 'X', href: X_URL, value: '@fantfutbol', note: 'Follow for updates' },
+              {
+                label: 'Substack',
+                href: SUBSTACK_PROFILE_URL,
+                value: "The Commissioner's Report",
+                note: 'News and game updates',
+              },
+            ]}
+          />
+        </PageSection>
 
-        {/* Feedback */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-6 pl-4 border-l-4 border-[#00FF87]">Feedback</h2>
-          <div className="bg-[#2A2A2A] rounded-2xl p-6">
-            <p className="text-[#ABABAB] mb-4">
-              Have ideas to make Fantasy Fútbol better? We're actively developing and want to hear from you.
-            </p>
-            <ul className="space-y-2 text-[#828282]">
-              <li className="flex items-start gap-2">
-                <span className="text-[#00FF87] mt-0.5">•</span>
-                <span>
-                  <strong className="text-white">X:</strong> Follow @fantfutbol
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#00FF87] mt-0.5">•</span>
-                <span>
-                  <strong className="text-white">Email:</strong>{' '}
-                  <a href="mailto:hello@fantasyfutbol.co" className="text-[#00FF87] hover:underline">
-                    hello@fantasyfutbol.co
-                  </a>
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-[#00FF87] mt-0.5">•</span>
-                <span>
-                  <strong className="text-white">In-App:</strong> Shake your phone on any screen to send feedback or report a bug, with a screenshot attached.
-                </span>
-              </li>
-            </ul>
-            <p className="text-[#828282] mt-4">Your input shapes the game. Thanks for playing.</p>
-          </div>
-        </section>
-
-        {/* Legal */}
-        <section>
-          <div className="flex gap-6 text-[#828282] text-sm">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-          </div>
-        </section>
-
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-[#2A2A2A] py-12 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-6">
-            <div className="text-[#828282]">Fantasy Fútbol © 2026</div>
-            <div className="flex gap-6 text-[#828282]">
-              <Link href="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              <Link href="/knowledge-hub" className="hover:text-white transition-colors">
-                Knowledge Hub
-              </Link>
-              <a
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-              >
-                Download
+        <PageSection title="Bugs and ideas">
+          <div className="max-w-3xl leading-relaxed">
+            <p>
+              Shake your phone on any screen in the app to report a bug or send feedback, with a screenshot
+              attached. Or email{' '}
+              <a href="mailto:hello@fantasyfutbol.co" className={linkClass}>
+                hello@fantasyfutbol.co
               </a>
-            </div>
+              . For a bug, tell us:
+            </p>
+            <ul className="mt-4 list-[square] pl-5 space-y-2 marker:text-green">
+              <li>Your device (e.g., iPhone 14, iPad Pro)</li>
+              <li>Your iOS or Android version</li>
+              <li>What you were trying to do</li>
+              <li>What happened instead</li>
+              <li>Screenshots if possible</li>
+            </ul>
+            <p className="mt-4">We&apos;ll investigate and get back to you.</p>
           </div>
-          <LegalLinks />
-          <p className="text-center text-sm text-[#828282]">
-            Not affiliated with any football league or governing body.
-          </p>
-        </div>
-      </footer>
-    </div>
+        </PageSection>
+      </div>
+    </PageShell>
   );
 }

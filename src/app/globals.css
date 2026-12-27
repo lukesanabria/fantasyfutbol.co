@@ -1,23 +1,123 @@
 @import "tailwindcss";
 
+/* Flat colour only. Ink is the app's own background, so app screens sit
+   straight on it; green is the app's accent. */
 @theme inline {
   --font-sans: var(--font-lexend);
-}
-
-:root {
-  color-scheme: dark;
+  --font-display: var(--font-headline);
+  --color-ink: #121823;
+  --color-ink-line: #35425a;
+  --color-ink-muted: #a7b1c2;
+  --color-green: #22c55e;
+  --color-paper: #ffffff;
+  --color-paper-line: #c9ced6;
+  --color-paper-muted: #4d5766;
+  --color-paper-link: #0b7a37;
 }
 
 html {
-  background: #1E1E1E;
+  background: #121823;
 }
 
 body {
-  background: #1E1E1E;
+  background: #121823;
   color: #fff;
 }
 
 ::selection {
-  background: #00FF87;
-  color: #1E1E1E;
+  background: #22c55e;
+  color: #121823;
+}
+
+/* Focus ring colour follows the surface it sits on. */
+.on-ink {
+  --focus: #fff;
+  color-scheme: dark;
+}
+.on-paper,
+.on-green {
+  --focus: #121823;
+  color-scheme: light;
+}
+:focus-visible {
+  outline: 3px solid var(--focus, #fff);
+  outline-offset: 3px;
+}
+
+/* Back-page headline. */
+.headline {
+  font-family: var(--font-headline), var(--font-lexend), sans-serif;
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+/* Capitals with accents (FÚTBOL) need the extra room. */
+.headline-accented {
+  line-height: 0.96;
+}
+
+/* Devices. Sizes are relative to the device's own width. */
+.device {
+  container-type: inline-size;
+}
+.device-body {
+  background: #05070c;
+  border: 1px solid #46546d;
+}
+.device-screen {
+  position: relative;
+  overflow: hidden;
+  background: #121823;
+}
+.device-phone .device-body {
+  padding: 2.6cqw;
+  border-radius: 15cqw;
+}
+.device-phone .device-screen {
+  padding: 13.5cqw 0 5cqw;
+  border-radius: 12.4cqw;
+}
+.device-phone .device-screen::before {
+  content: "";
+  position: absolute;
+  top: 3cqw;
+  left: 36.5cqw;
+  width: 22cqw;
+  height: 6.6cqw;
+  border-radius: 3.3cqw;
+  background: #05070c;
+}
+.device-tablet .device-body {
+  padding: 2.8cqw;
+  border-radius: 4.6cqw;
+}
+.device-tablet .device-screen {
+  padding: 2.4cqw 0 1cqw;
+  border-radius: 2cqw;
+}
+
+/* Articles: the first paragraph is the short answer, set as a standfirst. */
+.article > p:first-child {
+  font-size: 1.3125rem;
+  line-height: 1.5;
+  color: #121823;
+  padding-bottom: 2rem;
+}
+.article input[type="checkbox"] {
+  appearance: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin: 0 0.6rem 0 -1.4rem;
+  border: 1.5px solid #121823;
+}
+.article li:has(> input[type="checkbox"]) {
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

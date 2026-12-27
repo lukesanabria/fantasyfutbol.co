@@ -39,29 +39,28 @@ export default function WaitlistForm() {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto mb-4">
+      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row max-w-xl">
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
+          aria-label="Email address"
           required
           disabled={isSubmitting}
-          className="flex-1 px-6 py-3 bg-[#2A2A2A] border border-[#3A3A3A] rounded-full text-white placeholder-[#828282] focus:outline-none focus:border-[#00FF87] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="sm:flex-1 min-w-0 h-14 px-4 bg-white text-ink border-2 border-ink placeholder-paper-muted disabled:opacity-50 disabled:cursor-not-allowed"
         />
         <button
           type="submit"
           disabled={isSubmitting}
-          className="bg-[#00FF87] text-[#1E1E1E] px-8 py-3 rounded-full font-bold hover:bg-[#00FF87]/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="h-14 px-6 bg-ink text-white font-semibold whitespace-nowrap hover:bg-white hover:text-ink border-2 border-ink disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isSubmitting ? 'Joining...' : 'Join Waitlist'}
         </button>
       </form>
-      {message && (
-        <p className={`text-sm ${message.type === 'success' ? 'text-[#00FF87]' : 'text-red-400'}`}>
-          {message.text}
-        </p>
-      )}
+      <p role="status" className="mt-3 min-h-6 font-medium">
+        {message?.text}
+      </p>
     </>
   );
 }

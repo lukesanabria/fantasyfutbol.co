@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import { APP_STORE_URL } from '@/lib/links';
-import LegalLinks from '@/components/site/LegalLinks';
-import SiteNav from '@/components/site/SiteNav';
+import PageShell from '@/components/site/PageShell';
+import { articles, getArticlesByCategory } from '@/lib/articles';
 
 interface ArticleFrontmatter {
   title: string;
@@ -11,98 +10,63 @@ interface ArticleFrontmatter {
 
 interface ArticleLayoutProps {
   frontmatter: ArticleFrontmatter;
+  slug: string;
   children: React.ReactNode;
 }
 
-const categoryColors: Record<string, string> = {
-  'Getting Started': 'bg-[#00FF87]/10 text-[#00FF87] border border-[#00FF87]/20',
-  'Gameplay': 'bg-blue-500/10 text-blue-400 border border-blue-500/20',
-  'App Guide': 'bg-purple-500/10 text-purple-400 border border-purple-500/20',
-};
-
-export default function ArticleLayout({ frontmatter, children }: ArticleLayoutProps) {
-  const badgeClass = categoryColors[frontmatter.category] ?? 'bg-[#2A2A2A] text-[#828282]';
+export default function ArticleLayout({ frontmatter, slug, children }: ArticleLayoutProps) {
+  const siblings = getArticlesByCategory(frontmatter.category);
+  const next = articles[(articles.findIndex((a) => a.slug === slug) + 1) % articles.length];
 
   return (
-    <div className="bg-[#1E1E1E] text-white min-h-screen">
-      {/* Navbar */}
-      <SiteNav />
+    <PageShell>
+      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
+        <header className="pt-8 md:pt-12 pb-6 md:pb-8 border-b-2 border-ink">
+          <nav aria-label="Breadcrumb" className="text-sm font-medium">
+            <Link
+              href="/knowledge-hub"
+              className="underline decoration-2 underline-offset-4 decoration-green hover:text-paper-link"
+            >
+              Knowledge Hub
+            </Link>
+            <span className="text-paper-muted"> / {frontmatter.category}</span>
+          </nav>
+          <h1 className="headline headline-accented mt-5 text-[clamp(3.25rem,9vw,7.5rem)] max-w-[14em]">
+            {frontmatter.title}
+          </h1>
+        </header>
 
-      {/* Breadcrumb */}
-      <div className="max-w-3xl mx-auto px-6 pt-8">
-        <nav className="flex items-center gap-2 text-sm text-[#828282]">
-          <Link href="/knowledge-hub" className="hover:text-[#00FF87] transition-colors">
-            Knowledge Hub
-          </Link>
-          <span>/</span>
-          <span className="text-[#ABABAB]">{frontmatter.category}</span>
-          <span>/</span>
-          <span className="text-white truncate">{frontmatter.title}</span>
-        </nav>
-      </div>
-
-      {/* Article header */}
-      <header className="max-w-3xl mx-auto px-6 pt-6 pb-8">
-        <div className="mb-4">
-          <span className={`inline-block text-xs font-semibold px-3 py-1 rounded-full ${badgeClass}`}>
-            {frontmatter.category}
-          </span>
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-3">
-          {frontmatter.title}
-        </h1>
-        <p className="text-[#828282] text-lg">{frontmatter.description}</p>
-      </header>
-
-      <div className="max-w-3xl mx-auto px-6">
-        <div className="border-t border-[#2A2A2A]" />
-      </div>
-
-      {/* Article content */}
-      <article className="max-w-3xl mx-auto px-6 py-10">
-        {children}
-      </article>
-
-      {/* Back link */}
-      <div className="max-w-3xl mx-auto px-6 pb-16">
-        <div className="border-t border-[#2A2A2A] pt-8">
-          <Link
-            href="/knowledge-hub"
-            className="inline-flex items-center gap-2 text-[#00FF87] hover:text-white transition-colors font-medium"
-          >
-            ← Back to Knowledge Hub
-          </Link>
+        <div className="lg:grid lg:grid-cols-[14rem_minmax(0,46rem)] gap-x-20">
+          {siblings.length > 1 ? (
+            <nav aria-label={frontmatter.category} className="hidden lg:block pt-10">
+              <p className="font-bold pb-3">{frontmatter.category}</p>
+              <ul className="border-t border-paper-line">
+                {siblings.map((a) => (
+                  <li key={a.slug} className="border-b border-paper-line text-sm leading-snug">
+                    {a.slug === slug ? (
+                      <span aria-current="page" className="block py-3 font-bold">{a.title}</span>
+                    ) : (
+                      <Link href={`/knowledge-hub/${a.slug}`} className="block py-3 text-paper-muted hover:text-paper-link">
+                        {a.title}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ) : (
+            <div className="hidden lg:block" />
+          )}
+          <article className="article pt-8 md:pt-10 pb-16 max-w-[46rem]">{children}</article>
         </div>
       </div>
 
-      {/* Footer */}
-      <footer className="border-t border-[#2A2A2A] py-12 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-6">
-            <div className="text-[#828282]">Fantasy Fútbol © 2026</div>
-            <div className="flex gap-6 text-[#828282]">
-              <Link href="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              <Link href="/knowledge-hub" className="hover:text-white transition-colors">
-                Knowledge Hub
-              </Link>
-              <a
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-              >
-                Download
-              </a>
-            </div>
-          </div>
-          <LegalLinks />
-          <p className="text-center text-sm text-[#828282]">
-            Not affiliated with any football league or governing body.
-          </p>
-        </div>
-      </footer>
-    </div>
+      <Link href={`/knowledge-hub/${next.slug}`} className="on-green block bg-green text-ink hover:bg-ink hover:text-white">
+        <span className="block max-w-[1400px] mx-auto px-4 md:px-8 py-8 md:py-10">
+          <span className="block font-semibold">Next</span>
+          <span className="headline headline-accented block mt-1 text-[clamp(2.5rem,5vw,4.5rem)]">{next.title}</span>
+        </span>
+      </Link>
+    </PageShell>
   );
 }

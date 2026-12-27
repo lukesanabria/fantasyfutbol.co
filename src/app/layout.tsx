@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Lexend } from "next/font/google";
+import { Lexend, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { SOCIAL_IMAGE } from "@/lib/social";
 import "./globals.css";
 
 const lexend = Lexend({
   variable: "--font-lexend",
   subsets: ["latin"],
+});
+
+const headline = Sofia_Sans_Extra_Condensed({
+  variable: "--font-headline",
+  subsets: ["latin"],
+  weight: "variable",
 });
 
 export const metadata: Metadata = {
@@ -21,9 +28,10 @@ export const metadata: Metadata = {
     url: "/",
     title: "Fantasy Fútbol: Fantasy Soccer, Finally Done Right",
     description: "Draft entire clubs from Europe's top 5 leagues. Earn points across every competition: leagues, cups, and Champions League nights.",
+    images: [SOCIAL_IMAGE],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     site: "@fantfutbol",
   },
 };
@@ -38,7 +46,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${lexend.variable} font-sans antialiased`}
+        className={`${lexend.variable} ${headline.variable} font-sans antialiased`}
       >
         {children}
       </body>
