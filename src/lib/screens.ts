@@ -2,8 +2,6 @@
 // (iOS 1.0.11) and show one made-up league on Saturday, Dec 19, 2026. Crops are
 // straight cuts from those captures. Never edit what a screen shows.
 // Images are cached by URL, so new captures go in a new dated folder.
-// `waiver-claims` is from an older capture, cut to the two clubs nobody owns
-// in this league.
 
 export interface AppScreen {
   src: string;
@@ -46,6 +44,11 @@ export const screens = {
     src: '/app/2026-12-27/iphone-trades.webp',
     ...PHONE,
     alt: 'Trades page: an offer of Liverpool for Paris Saint-Germain with Decline and Accept buttons, and an accepted trade in the league with a Veto button.',
+  },
+  'iphone-waivers': {
+    src: '/app/2026-12-27/iphone-waivers.webp',
+    ...PHONE,
+    alt: 'Waivers page: claims are open until Monday, Dec 21 at 9 AM ET, and every club nobody owns has a Claim button.',
   },
   'ipad-table': {
     src: '/app/2026-12-27/ipad-table.webp',
@@ -114,11 +117,11 @@ export const screens = {
     height: 665,
     alt: 'A pending trade offer from Dani Okafor. You give Paris Saint-Germain, you get Liverpool. Buttons: Decline and Accept.',
   },
-  'waiver-claims': {
-    src: '/app/2026-12-27/waiver-claims.webp',
+  'waiver-list': {
+    src: '/app/2026-12-27/waiver-list.webp',
     width: 1320,
-    height: 301,
-    alt: 'Two rows from the Waivers page: Celta Vigo and Hoffenheim, each marked Waivers with a Claim button.',
+    height: 1267,
+    alt: "Waivers page. Claims are open and are processed Monday, Dec 21 at 9 AM ET. You're #7 of 8 in the waiver order. Hoffenheim, Angers and Celta Vigo are each marked Waivers with a Claim button.",
   },
   record: {
     src: '/app/2026-12-27/record.webp',
