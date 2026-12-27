@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import DeviceFrame from '@/components/home/PhoneFrame';
 import WaitlistForm from '@/components/home/WaitlistForm';
-import ScreenFigure, { LineupScreens } from '@/components/site/ScreenFigure';
+import { LineupScreens } from '@/components/site/ScreenFigure';
 import SiteFooter from '@/components/site/SiteFooter';
 import SiteNav from '@/components/site/SiteNav';
 import { APP_STORE_URL, SUBSTACK_SUBSCRIBE_URL, SUBSTACK_URL } from '@/lib/links';
@@ -222,8 +222,8 @@ export default async function Home() {
 
         {/* TRADES AND WAIVERS */}
         <section className="on-paper bg-paper text-ink">
-          <div className={`${wrap} py-16 md:py-28 grid md:grid-cols-2 lg:grid-cols-12 gap-x-12 gap-y-12`}>
-            <div className="lg:col-span-7">
+          <div className={`${wrap} py-16 md:py-28 grid md:grid-cols-2 lg:grid-cols-12 gap-x-10 gap-y-12 lg:items-end`}>
+            <div className="md:col-span-2 lg:col-span-4 lg:self-start">
               <h2 className={h2}>Trades and waivers</h2>
               <p className="mt-6 text-lg leading-relaxed">
                 Offer up to three clubs for up to three of theirs. Put in claims for clubs nobody owns; they
@@ -237,19 +237,19 @@ export default async function Home() {
                   Waivers and trades in full
                 </Link>
               </p>
-              <ScreenFigure
-                name="waiver-claims"
-                caption="Clubs nobody owns stay on waivers until the Monday run."
-                sizes="(min-width: 1400px) 740px, (min-width: 1024px) 55vw, (min-width: 768px) 45vw, 100vw"
-                className="mt-10 -mx-4 md:mx-0"
-                captionClassName="text-paper-muted px-4 md:px-0"
-              />
             </div>
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-4">
               <DeviceFrame
                 screen="iphone-trades"
                 sizes="(min-width: 768px) 400px, 86vw"
-                className="mx-auto w-[86vw] max-w-[400px] md:w-full lg:mr-0"
+                className="mx-auto w-[86vw] max-w-[400px] md:w-full"
+              />
+            </div>
+            <div className="lg:col-span-4">
+              <DeviceFrame
+                screen="iphone-waivers"
+                sizes="(min-width: 768px) 400px, 86vw"
+                className="mx-auto w-[86vw] max-w-[400px] md:w-full"
               />
             </div>
           </div>
