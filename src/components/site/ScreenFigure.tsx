@@ -15,6 +15,19 @@ export function ScreenImage({ name, sizes, className = '' }: { name: ScreenName;
   );
 }
 
+// Starting 5 and bench from My Team: side by side, or stacked iPhone crops
+// below 768px, where two columns of numbers are too small to read.
+export function LineupScreens({ sizes }: { sizes: string }) {
+  return (
+    <div className="grid gap-y-5 md:grid-cols-2 bg-ink">
+      <ScreenImage name="lineup-starters-phone" sizes="100vw" className="block md:hidden" />
+      <ScreenImage name="lineup-bench-phone" sizes="100vw" className="block md:hidden" />
+      <ScreenImage name="lineup-starters" sizes={sizes} className="hidden md:block" />
+      <ScreenImage name="lineup-bench" sizes={sizes} className="hidden md:block" />
+    </div>
+  );
+}
+
 // A crop of an app screen with an optional caption. `phone` swaps in a
 // tighter crop below 768px, for captures too wide to read there.
 export default function ScreenFigure({
