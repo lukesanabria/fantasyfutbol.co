@@ -62,7 +62,7 @@ const FAQS = [
   },
   {
     q: 'Is there a widget?',
-    a: "Yes. Add the Fantasy Fútbol \"This week\" widget from your phone's home screen. On iPhone, Live Activities show your clubs' matches and the live draft on the Lock Screen.",
+    a: "Yes. Add the Fantasy Fútbol \"This week\" widget from your phone's home screen. On iPhone, Live Activities show the live draft on the Lock Screen, plus match-day cards for the clubs you follow under My Teams in your profile.",
   },
   {
     q: 'The app says I need to update.',

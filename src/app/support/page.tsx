@@ -67,15 +67,15 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'How do I manage notifications?',
-    a: 'On the Home tab, tap the profile icon next to your league name, then Notifications. You can turn Draft, Reminders, My Results, Trades & Waivers, Recaps, and (on iPhone) Live Activities on or off.',
+    a: 'On the Home tab, tap the profile icon next to your league name, then Notifications & Live Activities. You can turn Draft, Reminders, My Results, Trades & Waivers, Recaps, My Club\'s Lineup, and (on iPhone) Live Activities on or off.',
   },
   {
     q: 'Is there a widget or Live Activity?',
-    a: 'Yes, in app version 1.0.8 and later. The "This week" home-screen widget (iPhone and Android) shows your points this week, your league rank, and when lineups lock. On iPhone, Live Activities show live match-day scores and the live draft on your Lock Screen.',
+    a: 'Yes, in app version 1.0.8 and later. The "This week" home-screen widget (iPhone and Android) shows your points this week, your league rank, and when lineups lock. On iPhone, Live Activities put two things on your Lock Screen: the live draft, and match-day cards for the clubs you follow under My Teams in your profile.',
   },
   {
     q: 'Is Fantasy Fútbol on Android?',
-    a: 'Fantasy Fútbol is on the App Store for iPhone. Android is coming soon. Join the waitlist on our homepage to hear when it launches.',
+    a: 'Fantasy Fútbol is on the App Store for iPhone and iPad. Android is coming soon. Join the waitlist on our homepage to hear when it launches.',
   },
 ];
 
