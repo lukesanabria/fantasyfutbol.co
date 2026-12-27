@@ -21,17 +21,17 @@ export const screens = {
     alt: 'Table tab on iPhone: eight managers ranked by points, with Priya Shah first on 413 and Alex Moreno second on 408, above the club goal differential table.',
   },
   'ipad-scores': {
-    src: '/app/2026-12-27-b/ipad-scores.webp',
+    src: '/app/2026-12-27-c/ipad-scores.webp',
     ...TABLET,
     alt: "Scores tab on iPad: the league's points today, your clubs' matches and live Premier League scores on the left, with the Arsenal 2–1 Everton match page open on the right.",
   },
   'iphone-scores': {
-    src: '/app/2026-12-27/iphone-scores.webp',
+    src: '/app/2026-12-27-c/iphone-scores.webp',
     ...PHONE,
     alt: "Scores tab: every manager's points today, your clubs' matches, a feed of goals and live match cards.",
   },
   'iphone-match': {
-    src: '/app/2026-12-27/iphone-match.webp',
+    src: '/app/2026-12-27-c/iphone-match.webp',
     ...PHONE,
     alt: 'Match page for Arsenal 2–1 Everton, with a timeline showing what each goal was worth to the managers who own the clubs.',
   },
@@ -58,13 +58,13 @@ export const screens = {
 
   // Crops, used as plain figures.
   'match-timeline': {
-    src: '/app/2026-12-27/match-timeline.webp',
+    src: '/app/2026-12-27-c/match-timeline.webp',
     width: 1320,
     height: 990,
-    alt: 'Match timeline. Saka and Havertz score for Arsenal, each marked +1 you. Calvert-Lewin scores for Everton, marked −1 you.',
+    alt: 'Match timeline. Saka and Havertz score for Arsenal, each marked +1 you. Barry scores for Everton, marked −1 you.',
   },
   'match-header': {
-    src: '/app/2026-12-27/match-header.webp',
+    src: '/app/2026-12-27-c/match-header.webp',
     width: 1320,
     height: 728,
     alt: 'Match header: Arsenal 2–1 Everton after 71 minutes. Arsenal is marked My club, Counts. Everton belongs to Kofi, Bench.',
@@ -76,7 +76,7 @@ export const screens = {
     alt: 'League Table with columns for rank, manager, Knows Ball?, PTS, GD and MR. Priya Shah leads with 413 points: +127 goal differential and 286 match result points.',
   },
   'scores-card': {
-    src: '/app/2026-12-27/scores-card.webp',
+    src: '/app/2026-12-27-c/scores-card.webp',
     width: 1260,
     height: 497,
     alt: 'Scores tab match card: Arsenal 2–1 Everton, live at 71 minutes, with scorers, a My club chip on Arsenal and a faded Kofi chip on Everton.',
