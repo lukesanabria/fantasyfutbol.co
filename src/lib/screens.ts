@@ -21,7 +21,7 @@ export const screens = {
     alt: 'Table tab on iPhone: eight managers ranked by points, with Priya Shah first on 413 and Alex Moreno second on 408, above the club goal differential table.',
   },
   'ipad-scores': {
-    src: '/app/2026-12-27/ipad-scores.webp',
+    src: '/app/2026-12-27-b/ipad-scores.webp',
     ...TABLET,
     alt: "Scores tab on iPad: the league's points today, your clubs' matches and live Premier League scores on the left, with the Arsenal 2–1 Everton match page open on the right.",
   },
@@ -172,7 +172,7 @@ export const screens = {
     alt: 'Club Goal Differential table. Barcelona leads with +34, then Real Madrid and Manchester City with +30 each.',
   },
   'club-results': {
-    src: '/app/2026-12-27/club-results.webp',
+    src: '/app/2026-12-27-b/club-results.webp',
     width: 1530,
     height: 545,
     alt: "Arsenal's recent results: Premier League matches and a Champions League match in one list.",
