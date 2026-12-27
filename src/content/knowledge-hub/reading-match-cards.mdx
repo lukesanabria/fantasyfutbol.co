@@ -1,7 +1,7 @@
 ---
 title: "Reading Match Cards"
 category: "App Guide"
-description: "Match cards show the result, score, competition, and fantasy points for each match. Starter points appear bright; bench team points appear faded."
+description: "Match cards show the score, competition and fantasy points for each match, and which clubs are starting or on the bench."
 ---
 
 **The Short Answer:** Match cards show you the result of a single match — the teams, the score, the competition, and how many fantasy points that match earned. They appear on the Scores, Home and My Team tabs. Tap any card to open the full match page.
@@ -12,11 +12,15 @@ description: "Match cards show the result, score, competition, and fantasy point
 
 Each match card contains:
 
-- **Match Status** (top left) — FT, HT, live minute, or scheduled kickoff time
-- **Scores** — Goals scored by each team
+- **Match Status** (left): FT, HT, live minute, or scheduled kickoff time
+- **Scores**: Goals scored by each team
 - **Team names and crests**
 - **Fantasy points earned** (right side)
 - **Competition and phase** (bottom)
+
+<Screen name="match-cards" phone="match-cards-phone" wide="true" caption="Match cards on the Home tab. Each club shows its manager, and the points sit on the right." />
+
+Cards on the Scores tab are laid out differently. More on those below.
 
 ---
 
@@ -28,7 +32,7 @@ Each match card contains:
 |---------|---------|
 | **FT** | Full Time — the match is complete |
 | **HT** | Half Time — the match is at halftime |
-| **45'** | Live — showing the current minute |
+| **2H 71'** | Live — the half and the current minute |
 | **0:00** | Scheduled — match hasn't started (shows kickoff time) |
 
 Most of the time you'll see **FT** for completed matches.
@@ -39,7 +43,7 @@ The numbers show goals scored by each team. The team listed on top is typically 
 
 ### Fantasy Points Earned (Right Side)
 
-The number on the right shows the total fantasy points earned from this match.
+The number on the right shows the total fantasy points a club earned from this match. If both clubs are owned, each has its own number.
 
 This is calculated as:
 
@@ -55,65 +59,58 @@ Fantasy Points = Goal Differential + Match Result Points
 ### Competition and Phase (Bottom)
 
 Examples:
-- `English Premier League (Week 12)`
-- `UEFA Champions League (League Phase)`
-- `FA Cup (Round 4)`
-- `DFB-Pokal (Quarterfinal)`
+- `Premier League (Regular-season)`
+- `Bundesliga (Regular-season)`
 
 ---
 
 ## Points Display: Starter vs. Bench
 
-The points display changes depending on whether the team is in your Starting 5 or on your Bench.
+Every tab shows you which clubs are starting, but not in the same way.
 
-### Starting Team = Full Opacity
+| Tab | Starting | On the bench |
+|-----|----------|--------------|
+| My Team | **S** tag next to the club | **B** tag next to the club |
+| Home | Manager and points in white | Manager and points in grey, points shown as 0 |
+| Scores | Solid chip next to the club | Faded chip next to the club |
 
-If your team is a **starter** this week:
-- Points display at **full brightness**
-- These points **count** toward your total
+Only starters' points **count** toward a total. On My Team, the number next to a **B** club is what you *would have* earned if it had been starting.
 
-### Bench Team = Reduced Opacity
-
-If your team is on your **bench** this week:
-- Points display **faded/greyed out**
-- These points **do not count** toward your total
-- You're seeing what you *would have* earned if they were starting
-
-This visual distinction lets you quickly see:
-- ✅ Bright points = points you got
-- 👻 Faded points = points you missed
+<Screen name="starter-tags" caption="My Matches on the My Team tab. Arsenal and Bayern München are starting; VfB Stuttgart is on the bench." />
 
 ---
 
 ## Where Match Cards Appear
 
-### 1. League Home Page
+### League Home Page
 
 **What you see:** All matches played by **any manager's Starting 5** teams on a given day.
 
-**Points display:** Always full brightness — these are all starter matches.
+**Points display:** When a starter plays a club that's on someone's bench, the benched club shows 0 in grey.
 
 **Use it for:**
 - Scouting the competition
 - Seeing which matches affected the standings
 - Watching big European nights unfold
 
-### 2. My Team Page
+### My Team Page
 
 **What you see:** All matches played by **your rostered teams** (both starters and bench).
 
 **Points display:**
-- Starter matches: full brightness
-- Bench matches: faded
+- Starters: **S** tag, and the points count
+- Bench clubs: **B** tag, and the points don't
 
 **Use it for:**
 - Tracking your Starting 5's performance
 - Seeing what your bench teams scored (what you missed)
 - Deciding whether to swap teams next week
 
-### 3. Scores Tab
+### Scores Tab
 
 **What you see:** Every match of the day across all competitions, whether or not anyone in your league owns the clubs. Chips on each card show which manager owns each club and whether it's a starter or on the bench.
+
+<Screen name="scores-card" caption="The same match on the Scores tab. The solid chip is your starter; Kofi's faded chip means Everton are on the bench." />
 
 **Use it for:**
 - Following live matches
@@ -179,9 +176,9 @@ AC Milan loses 0-3 to Inter in Serie A.
 
 ## Frequently Asked Questions
 
-### Why do some points appear faded?
+### What do the S and B tags mean?
 
-Faded points are from bench teams — teams on your roster but not in your Starting 5 this week. Those results don't count toward your score, but you can see what you missed.
+**S** is a starter and **B** is a bench team: on your roster, but not in your Starting 5 this week. Bench results don't count toward your score, but you can see what you missed.
 
 ### My team won but the points seem low. Why?
 
@@ -189,17 +186,17 @@ Check the goal differential. A 1-0 league win gives +3 (win) + 1 (GD) = **+4 tot
 
 ### How do I know which competition a match is from?
 
-Check the competition label at the bottom of the match card. It shows the competition name and the round or matchweek.
+Check the competition label at the bottom of the match card. It shows the competition name and the stage.
 
 ### Can I see historical match cards?
 
-Yes. Scroll back through your Match History on the My Team page to see all past match cards for the season.
+Yes. On My Team, use the date arrows under My Matches to go back to any day of the season.
 
 ---
 
 ## See Also
 
-- [How Points Are Scored](/knowledge-hub/how-points-are-scored) — Full breakdown of goal differential and match result points
-- [Starting 5 vs. Bench](/knowledge-hub/starting-5-vs-bench) — Why some points appear faded
-- [Competition Types](/knowledge-hub/competition-types) — Understanding the competitions shown on match cards
-- [Understanding the Tables](/knowledge-hub/understanding-the-tables) — How match card results roll up into standings
+- [How Points Are Scored](/knowledge-hub/how-points-are-scored): Full breakdown of goal differential and match result points
+- [Starting 5 vs. Bench](/knowledge-hub/starting-5-vs-bench): Why only five clubs count
+- [Competition Types](/knowledge-hub/competition-types): Understanding the competitions shown on match cards
+- [Understanding the Tables](/knowledge-hub/understanding-the-tables): How match card results roll up into standings

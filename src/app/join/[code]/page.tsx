@@ -1,8 +1,12 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import DeviceFrame from '@/components/home/PhoneFrame';
 import CopyCodeButton from '@/components/join/CopyCodeButton';
+import SiteFooter from '@/components/site/SiteFooter';
+import SiteNav from '@/components/site/SiteNav';
 import { APP_SCHEME, LEAGUE_CODE_PATTERN } from '@/lib/app-links';
-import { APP_STORE_URL, WEB_APP_URL } from '@/lib/links';
+import { APP_STORE_URL } from '@/lib/links';
+import { SOCIAL_IMAGE } from '@/lib/social';
 
 // Fallback for https://fantasyfutbol.co/join/<CODE> invite links. With the
 // app installed (1.0.8+), iOS and Android open the app directly and this page
@@ -35,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     robots: { index: false, follow: false },
-    openGraph: { title, description },
+    openGraph: { title, description, images: [SOCIAL_IMAGE] },
   };
 }
 
@@ -44,110 +48,94 @@ export default async function JoinPage({ params }: PageProps) {
   const valid = LEAGUE_CODE_PATTERN.test(code);
 
   return (
-    <div className="bg-[#1E1E1E] text-white min-h-screen flex flex-col">
-      <nav className="border-b border-[#2A2A2A]">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
-          <Link href="/" className="text-xl md:text-2xl font-bold hover:text-[#00FF87] transition-colors">
-            Fantasy Fútbol
-          </Link>
-          <div className="flex items-center gap-4 md:gap-6">
-            <Link
-              href="/knowledge-hub"
-              className="text-[#828282] hover:text-white transition-colors text-sm font-medium"
-            >
-              Learn the Game
-            </Link>
-            <a
-              href={WEB_APP_URL}
-              title="Fantasy Fútbol Desk: your leagues on desktop"
-              className="hidden sm:inline-block border border-[#00FF87] text-[#00FF87] px-4 md:px-6 py-[7px] rounded-full font-semibold hover:bg-[#00FF87]/10 transition-colors text-sm md:text-base"
-            >
-              Log in
-            </a>
-          </div>
-        </div>
-      </nav>
+    <div className="min-h-screen flex flex-col">
+      <SiteNav />
 
-      <main className="flex-1 w-full max-w-xl mx-auto px-4 md:px-6 py-12 md:py-20 text-center">
-        {valid ? (
-          <>
-            <p className="text-[#00FF87] text-sm font-bold tracking-widest uppercase mb-4">
-              League invite
-            </p>
-            <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-8">
-              You&apos;re invited to a Fantasy Fútbol league.
-            </h1>
+      <main id="content" className="flex-1 flex flex-col">
+        <section className="on-green bg-green text-ink overflow-hidden flex-1">
+          <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-8 md:pt-14 grid md:grid-cols-12 gap-x-10 gap-y-12">
+            {valid ? (
+              <div className="md:col-span-7 md:pb-16">
+                <h1 className="headline headline-accented text-[clamp(3rem,7vw,6.25rem)]">
+                  You&apos;re invited to a Fantasy Fútbol league.
+                </h1>
 
-            <div className="bg-[#2A2A2A] border border-white/5 rounded-2xl px-6 py-8 mb-8">
-              <div className="text-[#828282] text-sm mb-2">League code</div>
-              <div className="font-mono text-5xl md:text-6xl font-bold tracking-wider mb-4 break-all">
-                {code}
+                <div className="mt-8 border-y-2 border-ink py-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+                  <div>
+                    <p className="font-semibold">League code</p>
+                    <p className="headline text-[clamp(5rem,13vw,10rem)] whitespace-nowrap">{code}</p>
+                  </div>
+                  <CopyCodeButton code={code} />
+                </div>
+
+                <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={`${APP_SCHEME}://join/${code}`}
+                    className="flex items-center justify-center h-14 px-7 bg-ink text-white border-2 border-ink text-lg font-semibold hover:bg-white hover:text-ink"
+                  >
+                    Open in the app
+                  </a>
+                  <a
+                    href={APP_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center h-14 px-7 border-2 border-ink text-lg font-semibold hover:bg-white"
+                  >
+                    Get the app on the App Store
+                  </a>
+                </div>
+
+                <div className="mt-8 space-y-3 max-w-xl font-medium leading-relaxed">
+                  <p>
+                    <strong className="font-bold">Have the app?</strong> Open Fantasy Fútbol, tap{' '}
+                    <strong className="font-bold">Join a League</strong>, and enter{' '}
+                    <strong className="font-bold whitespace-nowrap">{code}</strong>.
+                  </p>
+                  <p>
+                    <strong className="font-bold">New here?</strong> Download the app, create your account,
+                    then enter the code above to join.
+                  </p>
+                  <p>
+                    <strong className="font-bold">On Android?</strong> Fantasy Fútbol is coming to Google
+                    Play.{' '}
+                    <Link href="/#waitlist" className="underline decoration-2 underline-offset-4 hover:decoration-4">
+                      Get notified at launch
+                    </Link>
+                  </p>
+                </div>
               </div>
-              <CopyCodeButton code={code} />
-            </div>
+            ) : (
+              <div className="md:col-span-7 md:pb-16">
+                <h1 className="headline text-[clamp(3rem,7vw,6.25rem)]">
+                  This invite link doesn&apos;t look right.
+                </h1>
+                <p className="mt-6 text-lg font-medium leading-relaxed max-w-xl">
+                  Ask whoever invited you for their league code. It&apos;s 3 letters and 3 numbers, like
+                  ABC-123. Then open the app, tap Join a League, and enter it.
+                </p>
+                <a
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-7 flex sm:inline-flex items-center justify-center h-14 px-7 bg-ink text-white text-lg font-semibold hover:bg-white hover:text-ink"
+                >
+                  Get the app on the App Store
+                </a>
+              </div>
+            )}
 
-            <div className="flex flex-col items-center gap-4 mb-12">
-              <a
-                href={`${APP_SCHEME}://join/${code}`}
-                className="w-full sm:w-auto bg-[#00FF87] text-[#1E1E1E] px-8 py-4 rounded-full font-bold text-lg hover:bg-[#00FF87]/90 transition-colors"
-              >
-                Open in the app
-              </a>
-              <a
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto border border-[#00FF87] text-[#00FF87] px-8 py-4 rounded-full font-bold text-lg hover:bg-[#00FF87]/10 transition-colors"
-              >
-                Get the app on the App Store
-              </a>
+            <div className="md:col-span-5 relative h-[110vw] sm:h-[70vw] md:h-auto">
+              <DeviceFrame
+                screen="iphone-scores"
+                sizes="(min-width: 768px) 420px, 86vw"
+                className="absolute top-0 inset-x-0 mx-auto w-[86vw] sm:w-[50vw] md:w-full md:max-w-[420px]"
+              />
             </div>
-
-            <div className="text-left bg-[#171717] border border-white/5 rounded-2xl p-6 space-y-4 text-[#ABABAB]">
-              <p>
-                <strong className="text-white">Have the app?</strong> Open Fantasy Fútbol, tap{' '}
-                <strong className="text-white">Join a League</strong>, and enter{' '}
-                <strong className="text-white">{code}</strong>.
-              </p>
-              <p>
-                <strong className="text-white">New here?</strong> Download the app, create your
-                account, then enter the code above to join.
-              </p>
-              <p>
-                <strong className="text-white">On Android?</strong> Fantasy Fútbol is coming to
-                Google Play.{' '}
-                <Link href="/#waitlist" className="text-[#00FF87] hover:text-white transition-colors">
-                  Get notified at launch →
-                </Link>
-              </p>
-            </div>
-          </>
-        ) : (
-          <>
-            <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-6">
-              This invite link doesn&apos;t look right.
-            </h1>
-            <p className="text-[#828282] text-lg mb-10">
-              Ask whoever invited you for their league code. It&apos;s 3 letters and 3 numbers, like
-              ABC-123. Then open the app, tap Join a League, and enter it.
-            </p>
-            <a
-              href={APP_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block bg-[#00FF87] text-[#1E1E1E] px-8 py-4 rounded-full font-bold text-lg hover:bg-[#00FF87]/90 transition-colors"
-            >
-              Get the app on the App Store
-            </a>
-          </>
-        )}
+          </div>
+        </section>
       </main>
 
-      <footer className="border-t border-[#2A2A2A] py-8 px-6 text-center text-sm text-[#828282]">
-        <Link href="/" className="hover:text-white transition-colors">
-          fantasyfutbol.co
-        </Link>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

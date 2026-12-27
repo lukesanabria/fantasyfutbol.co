@@ -26,7 +26,7 @@ Tables tell the story of your season at a glance.
 | Club Goal Differential | Team GD rankings | Goal differential |
 | Club Match Results | Team MRP rankings | Match result points |
 
-All three tables update in real-time as matches are played.
+All three tables update when a match finishes.
 
 ---
 
@@ -39,8 +39,13 @@ The main standings for your fantasy league. This is who's winning.
 | Column | Meaning |
 |--------|---------|
 | **Rank** | Manager's position (1st, 2nd, 3rd, etc.) |
-| **Manager** | Manager name and avatar |
+| **Manager** | Manager name |
+| **Knows Ball?** | Yes for whoever is first. No for everyone else |
 | **PTS** | Total fantasy points scored |
+| **GD** | Goal differential from your starters |
+| **MR** | Match result points from your starters |
+
+<Screen name="league-table" caption="PTS is GD plus MR. Priya Shah: 44 + 98 = 142." />
 
 Tap any manager's name to open their Manager page: their lineup each week, their roster, and your head-to-head record.
 
@@ -56,11 +61,7 @@ Only your starters count. Bench teams don't contribute to your League Table scor
 
 ### Tiebreakers
 
-If two managers have the same total points:
-
-1. **Head-to-head Goal Differential**
-2. **Total Goal Differential** — Higher overall GD wins
-3. **Total Goals Scored** — More goals scored wins
+If two managers have the same total points, the one with the higher total goal differential ranks higher.
 
 ---
 
@@ -77,11 +78,13 @@ A ranking of all **rostered teams** by their goal differential — goals scored 
 | **Manager** | Which manager owns this team |
 | **GD** | Goal differential (goals scored − goals conceded) |
 
+<Screen name="club-tables" phone="club-tables-phone" wide="true" caption="The club tables rank every rostered club and show who owns it." />
+
 ### What to Look For
 
-- **Your teams' rankings** — Are your starters near the top or buried in the middle?
-- **Negative GD teams** — Teams with negative goal differential are actively hurting their manager. Are any of yours in trouble?
-- **Manager concentration** — Does one manager own multiple top-GD teams? That's a strong roster.
+- **Your teams' rankings**: Are your starters near the top or buried in the middle?
+- **Negative GD teams**: Teams with negative goal differential are actively hurting their manager. Are any of yours in trouble?
+- **Manager concentration**: Does one manager own multiple top-GD teams? That's a strong roster.
 
 ### Strategic Insight
 
@@ -114,9 +117,9 @@ Round-by-round values are in [How Points Are Scored](/knowledge-hub/how-points-a
 
 ### What to Look For
 
-- **European team dominance** — Teams in Champions League typically rank higher because European wins are worth +5 in the league stage and more in the knockouts
-- **Your starters vs. bench** — If a bench team is outperforming a starter in MRP, that's a lineup problem
-- **Cup run impact** — Teams making deep cup runs accumulate bonus MRP (later rounds are worth more, up to +30 for the final)
+- **European team dominance**: Teams in Champions League typically rank higher because European wins are worth +5 in the league stage and more in the knockouts
+- **Your starters vs. bench**: If a bench team is outperforming a starter in MRP, that's a lineup problem
+- **Cup run impact**: Teams making deep cup runs accumulate bonus MRP (later rounds are worth more, up to +30 for the final)
 
 ### Strategic Insight
 
@@ -158,7 +161,9 @@ Aston Villa is outperforming Juventus. Unless Juventus has significantly better 
 
 ### Why is my team's GD different from their real-world GD?
 
-Fantasy Fútbol only counts matches played **while that team was in your Starting 5**. If Liverpool went +15 GD in October but they were on your bench, that doesn't count for you.
+The club tables count a team's matches from the weeks it was **on that manager's roster**, starting or on the bench. Weeks when nobody owned it aren't included.
+
+The League Table is stricter: only weeks when the team was in your Starting 5 count toward your points.
 
 ### Can a team have negative MRP?
 
@@ -170,7 +175,7 @@ Yes. If your team concedes more goals than they score, their GD is negative.
 
 ### How often do the tables update?
 
-Real-time. As soon as a match finishes and scores are confirmed, the tables reflect the new totals.
+As soon as a match finishes and the score is confirmed, the tables reflect the new totals. Live numbers on the Scores tab are provisional until then.
 
 ### Do the tables include all managers or just my league?
 
@@ -199,7 +204,7 @@ Just your league. These are private league tables showing only the managers and 
 
 ## See Also
 
-- [How Points Are Scored](/knowledge-hub/how-points-are-scored) — Full breakdown of GD and MRP calculations
-- [Starting 5 vs. Bench](/knowledge-hub/starting-5-vs-bench) — Using table data to set your lineup
-- [Competition Types](/knowledge-hub/competition-types) — Why European teams often lead MRP tables
-- [The Draft Explained](/knowledge-hub/the-draft-explained) — Building a roster with table-topping potential
+- [How Points Are Scored](/knowledge-hub/how-points-are-scored): Full breakdown of GD and MRP calculations
+- [Starting 5 vs. Bench](/knowledge-hub/starting-5-vs-bench): Using table data to set your lineup
+- [Competition Types](/knowledge-hub/competition-types): Why European teams often lead MRP tables
+- [The Draft Explained](/knowledge-hub/the-draft-explained): Building a roster with table-topping potential

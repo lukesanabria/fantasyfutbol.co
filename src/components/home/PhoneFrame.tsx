@@ -1,15 +1,36 @@
-export default function PhoneFrame({
-  children,
+import Image from 'next/image';
+import { screens, type ScreenName } from '@/lib/screens';
+
+// A full app screen in a plain device outline.
+export default function DeviceFrame({
+  screen,
+  device = 'phone',
+  sizes,
+  priority = false,
   className = '',
 }: {
-  children: React.ReactNode;
+  screen: ScreenName;
+  device?: 'phone' | 'tablet';
+  sizes: string;
+  priority?: boolean;
   className?: string;
 }) {
+  const { src, width, height, alt } = screens[screen];
   return (
-    <div
-      className={`relative overflow-hidden rounded-[2.5rem] border-[6px] border-[#2A2A2A] bg-[#171717] shadow-2xl shadow-black/50 ${className}`}
-    >
-      {children}
+    <div className={`device device-${device} ${className}`}>
+      <div className="device-body">
+        <div className="device-screen">
+          <Image
+            src={src}
+            width={width}
+            height={height}
+            alt={alt}
+            sizes={sizes}
+            priority={priority}
+            className="block w-full h-auto"
+          />
+        </div>
+      </div>
     </div>
   );
 }

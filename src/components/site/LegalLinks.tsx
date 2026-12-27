@@ -10,15 +10,16 @@ export const LEGAL_PAGES = [
 
 export default function LegalLinks() {
   return (
-    <nav
-      aria-label="Support and legal"
-      className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[#828282] mb-6"
-    >
-      {LEGAL_PAGES.map(({ href, label }) => (
-        <Link key={href} href={href} className="hover:text-white transition-colors">
-          {label}
-        </Link>
-      ))}
+    <nav aria-label="Support and legal">
+      <ul>
+        {LEGAL_PAGES.map(({ href, label }) => (
+          <li key={href}>
+            <Link href={href} className="inline-block py-1.5 hover:text-green">
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }

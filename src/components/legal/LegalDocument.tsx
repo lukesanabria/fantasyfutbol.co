@@ -26,18 +26,13 @@ export default async function LegalDocument({ slug }: { slug: string }) {
 
   return (
     <PageShell>
-      <header className="max-w-3xl mx-auto px-6 pt-12 pb-8">
-        <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-3">
-          {frontmatter.title}
-        </h1>
-        <p className="text-[#828282]">Last updated: {frontmatter.lastUpdated}</p>
-      </header>
-
-      <div className="max-w-3xl mx-auto px-6">
-        <div className="border-t border-[#2A2A2A]" />
+      <div className="max-w-[1400px] mx-auto px-4 md:px-8 pb-16 md:pb-24">
+        <header className="pt-10 md:pt-14 pb-6 border-b-2 border-ink">
+          <h1 className="headline headline-accented text-[clamp(3rem,7vw,5.5rem)]">{frontmatter.title}</h1>
+          <p className="mt-4 text-paper-muted">Last updated: {frontmatter.lastUpdated}</p>
+        </header>
+        <article className="pt-8 max-w-[44rem]">{content}</article>
       </div>
-
-      <article className="max-w-3xl mx-auto px-6 py-10">{content}</article>
     </PageShell>
   );
 }

@@ -1,20 +1,37 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import logo from '@/app/icon.png';
 import { APP_STORE_URL, WEB_APP_URL } from '@/lib/links';
 
-// Sticky navbar shared by the Knowledge Hub, articles, Support and the legal
-// pages. The home page has its own (fixed, scroll-aware) Navbar.
+// Masthead shared by every page.
 export default function SiteNav() {
   return (
-    <nav className="sticky top-0 z-50 bg-[#1E1E1E]/95 md:bg-[#1E1E1E]/80 md:backdrop-blur-md border-b border-[#2A2A2A]">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="text-2xl font-bold hover:text-[#00FF87] transition-colors">
+    <header className="on-ink bg-ink text-white border-b border-ink-line">
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:text-ink focus:px-4 focus:py-3 focus:font-semibold"
+      >
+        Skip to content
+      </a>
+      <nav
+        aria-label="Main"
+        className="max-w-[1400px] mx-auto pl-4 md:pl-8 md:pr-8 h-14 md:h-16 flex items-stretch justify-between"
+      >
+        <Link href="/" className="flex items-center gap-3 font-bold text-lg md:text-xl whitespace-nowrap">
+          <Image src={logo} alt="" width={41} height={34} className="hidden min-[360px]:block w-[34px] md:w-[41px] h-auto" />
           Fantasy Fútbol
         </Link>
-        <div className="flex items-center gap-4 md:gap-6">
+        <div className="flex items-stretch text-sm md:text-base font-medium">
+          <Link
+            href="/knowledge-hub"
+            className="hidden md:flex items-center px-5 hover:text-green"
+          >
+            How to play
+          </Link>
           <a
             href={WEB_APP_URL}
             title="Fantasy Fútbol Desk: your leagues on desktop"
-            className="hidden sm:inline-block border border-[#00FF87] text-[#00FF87] px-4 md:px-6 py-[7px] rounded-full font-semibold hover:bg-[#00FF87]/10 transition-colors text-sm md:text-base"
+            className="flex items-center px-3 md:px-5 whitespace-nowrap hover:text-green"
           >
             Log in
           </a>
@@ -22,12 +39,12 @@ export default function SiteNav() {
             href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#00FF87] text-[#1E1E1E] px-6 py-2 rounded-full font-semibold hover:bg-[#00FF87]/90 transition-colors text-sm md:text-base"
+            className="flex items-center px-4 md:px-6 md:ml-2 whitespace-nowrap bg-green text-ink font-semibold hover:bg-white"
           >
-            Download App
+            Get the app
           </a>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }
